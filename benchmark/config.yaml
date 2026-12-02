@@ -1,0 +1,77 @@
+# Benchmark config (BENCHMARK_IMPLEMENTATION.md §3.2).
+# Read ONLY by the benchmark/ package. Nothing here is ever passed to a method.
+
+# --- Freeze (§2) -------------------------------------------------------------
+freeze_tag: methods-v1
+methods_commit: null                 # fill in: `git rev-parse methods-v1^{commit}`
+freeze_paths: [src/workflow_recon/, prompts/, config.yaml]   # must be unchanged since the tag
+
+# Chosen on the DEV SET ONLY with `python -m benchmark sweep` before scoring the test set.
+# A single float applies to every method; a mapping {method: float} sets one per method.
+# Never change it after seeing test results.
+confidence_threshold: 0.30
+
+# --- Sets ---------------------------------------------------------------------
+dev_ids:  [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17]
+test_ids: [T18, T19, T20, T21, T22, T23, T24, T25, T26, T27]   # update once the log is final
+
+# --- Task log parsing ---------------------------------------------------------
+timezone: America/Los_Angeles
+default_year: 2026                   # for dates written like "Wed 11/18"
+max_task_overlap_min: 1              # two logged tasks may overlap by at most this
+max_block_gap_min: 2                 # longest allowed unlogged gap inside a full block
+
+# --- Scoring ------------------------------------------------------------------
+slot_seconds: 60
+iou_threshold: 0.5
+b3_min_piece_s: 60                   # clipped predicted pieces shorter than this are ignored
+b3_correct_share: 0.5                # share of a clipped piece that must overlap same-label truth
+exclude_repeat_labels: [Entertainment, Private, Other]   # never form true repeat pairs
+continuations: [[T15, T17], [T18, T20]]                  # same sitting, not repeats
+
+workflow_names:                      # display names for Table 1, keyed by first instance
+  T03: Internship application
+  T01: 61A lecture review
+  T09: 61A homework / project
+  T11: 61B Project 5B
+  T06: Dart (startup) work
+  T25: Orcapo benchmark work         # update to the real first Orcapo test task
+new_in_test_suffix: " *(new in test)*"   # appended when every instance is a test task
+
+# One plain-English line per method describing up to 2 invented workflows, written BY HAND
+# from results/debug/invented_workflows_<method>.json and checked for personal info.
+invented_workflow_notes: {}
+#  sequence_mining: "Minecraft sessions → recurring CS 61B work"
+
+# --- Methods (§4) -------------------------------------------------------------
+methods: [baseline, sequence_mining, llm]
+days: all                            # all = every day in the export (oldest first); logged = only days with a logged task
+runs_dir: outputs/benchmark/runs     # fresh, wiped at the start of every `run` so history is reproducible
+requests_dir: outputs/llm_requests   # every LLM request payload, for the leak check (gitignored)
+block_on_leak: true                  # refuse to send a request containing a sensitive string
+
+# --- Judge (B4, §5.5) -------------------------------------------------------------------
+# Same vendor and model as the LLM method (GEMINI_API_KEY). The judge is blind to which method
+# wrote the steps, and the hand check (judge-check) is what guards against it favouring its own
+# model's phrasing. To use Claude instead: judge_provider: anthropic, judge_model: claude-opus-5-5.
+judge_provider: gemini               # gemini | anthropic   (uses workflow_recon.llm providers)
+judge_model: gemini-3.8-flash
+judge_effort: high                   # anthropic only (ignored for gemini)
+judge_temperature: null              # current models reject / discourage temperature; the cache makes it deterministic
+judge_max_tokens: 8000
+judge_prompt_version: v1
+judge_cache_dir: .cache/judge
+judge_check_n: 10
+judge_check_seed: 7
+judge_check_max_disagreement: 0.2    # > 1 in 5 step decisions -> fix the judge prompt (judge_v2)
+
+# USD per million tokens. Fill in from the provider's current price list before reporting cost.
+price_table:
+  gemini-3.8-flash: {input_per_mtok: null, output_per_mtok: null}
+
+# --- Inputs / outputs -------------------------------------------------------
+paths:
+  export: data/aw-buckets-export.json
+  task_log: data/task_log.csv
+  sensitive_strings: data/sensitive_strings.txt
+  results: results

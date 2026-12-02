@@ -6,6 +6,47 @@ Read alongside `PROJECT_CONTEXT.md` (data formats, output schema, no-leakage rul
 
 ---
 
+## 0. Results at a glance (exactly what gets presented)
+
+**Sets:** **All** = T01–T27 (development + test). **Test** = T18–T27 only (unseen while building the methods). Methods frozen at one commit before scoring.
+
+### Table 1 — Workflow inventory (one table per method: Sequence mining, LLM)
+
+Scored on **All**. Test-set instances in **bold**.
+
+| Workflow | True instances | Found as repeated? | Instances linked | Avg step recall | Time: true vs predicted (min) |
+|---|---|---|---|---|---|
+| Internship application | T03, T05, T08, **T21**, **T24** | ✓/✗ | x / 5 | 0.00 | 000 vs 000 |
+| 61A lecture review | T01, T07, T14 | | x / 3 | | |
+| 61A homework / project | T09, T15 | | x / 2 | | |
+| 61B Project 5B | T11, T12, **T18** | | x / 3 | | |
+| Dart (startup) work | T06, **T23** | | x / 2 | | |
+| Orcapo benchmark work *(new in test)* | **T25**, **T26** | | x / 2 | | |
+
+Below each table, one line: **Invented workflows: N** (e.g. "Minecraft sessions → recurring CS 61B work").
+
+### Table 2 — Metrics (two copies: **2a All**, **2b Test only**)
+
+| Method | Step recall | Step precision | Repeat pairs P / R | Task precision\* | Invented / hr\* | Label acc. | Label macro-F1 | Task recall | Leaks | Cost / day |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Baseline (dominant app) | n/a | n/a | n/a | | | | | | | |
+| Sequence mining | | | | | | | | | | |
+| Sequence mining + conf. filter | | | | | | | | | | |
+| LLM | | | | | | | | | | |
+| LLM + conf. filter | | | | | | | | | | |
+
+\* Measured only in the fully logged blocks (Nov 25, 20:27–23:27; Dec 1, 21:39–23:29), both in the test set, so these two columns are identical in 2a and 2b.
+In 2b, repeat pairs count only pairs that include at least one test task.
+
+### Also shown
+1. **Confusion matrix** (true label × predicted label), one per method, on **All**.
+2. **Three examples** from the Streamlit demo: a clear success, an invented task (Minecraft → CS 61B), and a step-recovery comparison (true steps vs. predicted steps side by side).
+3. **Limitations** (one line): one person, ~27 tasks, ~5 fully logged hours.
+
+*Task IDs T24–T27 are placeholders: T24 internship, T25–T26 Orcapo, T27 short task, still to be logged; update once logged. Remove the T22 → T16 repeat link (Entertainment isn't a workflow).*
+
+---
+
 ## 1. Principles
 
 1. **Score only what we can verify.** The task log covers only part of the tracked time. Predictions in unlogged time are ignored, except inside **fully logged blocks** (§2), where every minute has a label.
@@ -113,16 +154,15 @@ The view Orcapo cares about, built from B3–B5 and the method's predicted times
 
 One table per method, one row per **real repeated workflow** in the test set (e.g. internship applications, 61A lecture review, 61A homework, 61B project):
 
-| Workflow | Instances (true) | Found as a repeated workflow? | Instances linked (B5) | Step recall (B4, avg.) | # Variants: true vs. predicted | Total time: true vs. predicted (min) |
-|---|---|---|---|---|---|---|
-| Internship application | 3 | ✓ / ✗ | 2 / 3 | 0.67 | 1 vs. 2 | 70 vs. 64 |
-| ... | | | | | | |
+| Workflow | Instances (true) | Found as a repeated workflow? | Instances linked (B5) | Step recall (B4, avg.) | Total time: true vs. predicted (min) |
+|---|---|---|---|---|---|
+| Internship application | 3 | ✓ / ✗ | 2 / 3 | 0.67 | 70 vs. 64 |
+| ... | | | | | |
 
 Under each table, one line: **workflows invented**, i.e. predicted repeated workflows that match no real one (from B3/B5), e.g. "Minecraft sessions reported as recurring CS 61B work".
 
 **How to fill it:**
 - **Found as a repeated workflow:** ✓ if at least 2 of its true instances are matched (B2) and linked to each other by the method (B5).
-- **# Variants:** how many distinct ways the workflow was done, i.e. distinct step orders, as in the demo's *Patterns across days* tab. **True:** distinct ordered step lists among its logged instances (exact text, since shared steps use identical wording). **Predicted:** distinct step-level traces (each step named by its main site(s)) among the predicted tasks matched to those instances (B2). Fewer variants = a more routine, more automatable workflow; a predicted count far above the true one means the method's steps are unstable across repeats.
 - **Total time, predicted:** sum of the durations of the predicted tasks matched to that workflow's instances. Compare with the summed durations from the task log.
 
 ### 5b. Metrics table
@@ -151,6 +191,6 @@ Plus:
 - **Times:** convert everything to tz-aware UTC before comparing. The task log is America/Los_Angeles.
 - **Labels:** must match the taxonomy strings exactly. Fail loudly on an unknown label rather than silently mismatching.
 - **Fully logged blocks:** parse the `FULL BLOCK START` / `FULL BLOCK END` markers from Notes, and verify there are no unlogged gaps longer than 2 minutes inside a block.
-- **Workflow inventory (§5a):** group true tasks into workflows by following "Repeat of" to the first instance; generate one inventory table per method from the B2 matches, B4 scores, B5 links and variant counts (predicted variants reuse the step traces saved in each run's sidecar, `patterns.py`).
+- **Workflow inventory (§5a):** group true tasks into workflows by following "Repeat of" to the first instance; generate one inventory table per method from the B2 matches, B4 scores and B5 links.
 - **Output:** one `results/<date>_summary.json` with every metric above, plus the workflow inventory tables, plus a CSV of per-task matches (logged task, matched predicted task, IoU, start/end error, step recall/precision) so any number can be traced back.
 - **Run each method once per config.** If the LLM method is re-run, use the cache, so results are reproducible.

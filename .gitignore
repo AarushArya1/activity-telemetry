@@ -8,6 +8,10 @@ task_log*.csv
 .env
 .env.*
 !.env.example
+# benchmark: local-only files (titles, step text, judge outputs, request payloads)
+results/debug/
+benchmark/data/
+sensitive_strings*.txt
 
 # --- Python ---
 .venv/

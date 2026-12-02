@@ -84,6 +84,29 @@ scripts/make_fake_data.py        synthetic export + task log in tests/fixtures/
 tests/                           pytest suite (synthetic data only)
 ```
 
+## Benchmark
+
+`benchmark/` scores the methods against the task log (`BENCHMARK_PLAN.md`, `BENCHMARK_IMPLEMENTATION.md`).
+It lives outside `src/workflow_recon/` so the methods stay frozen, and it is the only code that reads
+the task log for scoring. Install extras with `pip install -e ".[benchmark]"`.
+
+```bash
+python -m benchmark validate                 # task-log checks (IDs/counts only); fix the sheet until OK
+git tag methods-v1                           # freeze; put the hash in benchmark/config.yaml methods_commit, commit
+python -m benchmark freeze                   # must report frozen: true
+python -m benchmark run                      # all methods, all days, fresh outputs/benchmark/runs/
+python -m benchmark sweep                    # DEV ONLY: pick confidence_threshold, write it to config, commit
+python -m benchmark judge-check export       # hand-label 10 random items in results/debug/, then:
+python -m benchmark judge-check score        # judge vs. you; > 1 in 5 disagreements -> write judge_v2
+python -m benchmark score                    # results/tables.md, summary.json, per_task.csv, confusion_*.png
+python -m benchmark leaks                    # must be 0 before sharing anything
+```
+
+Local-only inputs (gitignored): `data/task_log.csv`, `data/aw-buckets-export.json`, and
+`data/sensitive_strings.txt` (names, emails, order IDs that must never leak; never sent anywhere).
+`run`/`score` refuse to proceed unless frozen; `--allow-unfrozen` (scorer development only) stamps
+outputs "UNFROZEN — NOT FOR REPORTING". `results/debug/` holds step text and judge outputs and stays local.
+
 ## Ground rules (enforced in code)
 
 - Methods never receive the task log. It is read only to drop time inside `Private` tasks.
