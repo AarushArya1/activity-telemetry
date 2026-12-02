@@ -3,7 +3,7 @@
 
 # --- Freeze (§2) -------------------------------------------------------------
 freeze_tag: methods-v1
-methods_commit: null                 # fill in: `git rev-parse methods-v1^{commit}`
+methods_commit: 8b9a2f01ca59142e15297346b03041af8dce5018
 freeze_paths: [src/workflow_recon/, prompts/, config.yaml]   # must be unchanged since the tag
 
 # Chosen on the DEV SET ONLY with `python -m benchmark sweep` before scoring the test set.
