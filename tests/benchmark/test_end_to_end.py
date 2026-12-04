@@ -163,6 +163,7 @@ def test_failed_chunks_are_recorded_and_block_scoring(setup):
 def test_run_stops_at_first_failed_day_and_gate_catches_missing_days(setup):
     from benchmark.cli import _completeness_gate
     bcfg, cfg, fz, out = setup
+    bcfg["stop_on_failed_chunk"] = True
     man = run_all(bcfg, fz, method_cfg=cfg, llm_provider=QuotaLLM(), allowed_root=out.parent, log=lambda *_: None)
     assert man["stopped_early_at"] == "2026-12-01" and len(man["windows"]) == 1
     mruns = {m: load_method_runs(bcfg["runs_dir"], m) for m in bcfg["methods"]}
