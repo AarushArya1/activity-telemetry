@@ -53,7 +53,7 @@ methods: [baseline, sequence_mining, llm]
 days: all                            # all = every day in the export (oldest first); logged = only days with a logged task
 runs_dir: outputs/benchmark/runs     # fresh, wiped at the start of every `run` so history is reproducible
 requests_dir: outputs/llm_requests   # every LLM request payload, for the leak check (gitignored)
-stop_on_failed_chunk: true           # stop at the first day with a failed LLM chunk; re-run resumes from cache
+stop_on_failed_chunk: false          # true = stop at the first day with a failed LLM chunk (re-run resumes from cache)
 block_on_leak: true                  # refuse to send a request containing a sensitive string
 scrub_sensitive: true                # replace sensitive_strings.txt entries with <PERSON> in the input events
                                      # (and the judge's true steps) before the frozen pipeline runs
