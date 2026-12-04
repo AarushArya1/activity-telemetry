@@ -27,6 +27,7 @@ from .config import rpath
 from .freeze import FreezeStatus
 from .leaks import SensitiveStrings
 from .providers import LoggingProvider
+from .scrub import scrub_events
 
 
 def _safe_wipe(d: Path, allowed_root: Path) -> None:
@@ -48,6 +49,14 @@ def run_all(bcfg: dict, freeze: FreezeStatus, method_cfg: dict | None = None, ex
     tz = cfg["timezone"]
 
     events = load_events(rpath(export or bcfg["paths"]["export"]), tz, resolve_path(cfg, "cache_dir"))
+    sensitive = SensitiveStrings.load(rpath(bcfg["paths"]["sensitive_strings"]))
+    if sensitive is None:
+        log("warning: no sensitive_strings.txt — input is not scrubbed, requests are not pre-checked, "
+            "and leaks will report n/a")
+    scrub_counts: dict[str, int] = {}
+    if bcfg.get("scrub_sensitive", True):
+        events, scrub_counts = scrub_events(events, sensitive)
+        log(f"scrubbed {sum(scrub_counts.values())} sensitive-string occurrence(s) from the input")
     tl_path = rpath(bcfg["paths"]["task_log"])
     task_log = load_task_log(tl_path, tz) if tl_path.exists() else None
     priv = private_intervals(task_log)
@@ -63,16 +72,15 @@ def run_all(bcfg: dict, freeze: FreezeStatus, method_cfg: dict | None = None, ex
     _safe_wipe(runs_dir, allowed_root)
     for m in methods:
         _safe_wipe(req_dir / m, allowed_root)
-    sensitive = SensitiveStrings.load(rpath(bcfg["paths"]["sensitive_strings"]))
-    if sensitive is None:
-        log("warning: no sensitive_strings.txt — requests are not pre-checked and leaks will report n/a")
     provider = None
     if "llm" in methods:
         provider = LoggingProvider(llm_provider or make_provider(cfg), req_dir / "llm", sensitive, bcfg.get("block_on_leak", True))
 
     manifest = {"started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "freeze": freeze.as_dict(), "window_mode": cfg["window"]["mode"],
-                "days": bcfg.get("days", "all"), "windows": []}
+                "days": bcfg.get("days", "all"),
+                "scrub": {"enabled": bool(bcfg.get("scrub_sensitive", True)), "replacements": scrub_counts},
+                "windows": []}
     for w in windows:
         prep = prepare_window(events, w, cfg, priv)
         row = {"window_id": w.window_id, "segments": int(len(prep.segments)), "runtime_s": {}}

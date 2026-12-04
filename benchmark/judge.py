@@ -144,4 +144,8 @@ def make_judge(bcfg: dict, method_cfg: dict, sensitive: SensitiveStrings | None,
     terms = method_cfg["paths"].get("redact_terms_file")
     terms_path = rpath(terms) if terms else None
     redactor = make_redactor(method_cfg, terms_path if terms_path and Path(terms_path).exists() else None)
-    return Judge(logged, v, int(bcfg.get("judge_max_tokens", 8000)), redactor.redact_text), logged
+    def redact(text: str) -> str:
+        if sensitive is not None and bcfg.get("scrub_sensitive", True) and isinstance(text, str):
+            text = sensitive.scrub(text)[0]
+        return redactor.redact_text(text)
+    return Judge(logged, v, int(bcfg.get("judge_max_tokens", 8000)), redact), logged

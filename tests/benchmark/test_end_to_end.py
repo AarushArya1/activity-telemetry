@@ -108,13 +108,27 @@ def test_rerun_is_reproducible(setup):
 
 
 def test_request_with_sensitive_string_is_blocked(setup):
+    """Second line of defence: with input scrubbing off, the pre-send guard still blocks."""
     bcfg, cfg, fz, out = setup
+    bcfg["scrub_sensitive"] = False
     Path(bcfg["paths"]["sensitive_strings"]).write_text("Aggregation Functions\n")   # appears in a synthetic title
     llm = EmptyLLM()
     with pytest.raises(PrivacyLeakError) as e:
         run_all(bcfg, fz, method_cfg=cfg, llm_provider=llm, allowed_root=out.parent, log=lambda *_: None)
     assert "Aggregation" not in str(e.value) and "line(s) [1]" in str(e.value)
     assert llm.prompts == [] and not list((out / "req" / "llm").glob("*.txt"))
+
+
+def test_input_is_scrubbed_before_methods(setup):
+    bcfg, cfg, fz, out = setup
+    Path(bcfg["paths"]["sensitive_strings"]).write_text("# names\nAggregation Functions\n")
+    llm = EmptyLLM()
+    m = run_all(bcfg, fz, method_cfg=cfg, llm_provider=llm, allowed_root=out.parent, log=lambda *_: None)
+    assert m["scrub"]["enabled"] and m["scrub"]["replacements"]["title"] > 0
+    assert llm.prompts and not any("Aggregation Functions" in p for p in llm.prompts)
+    assert any("<PERSON>" in p for p in llm.prompts)
+    ss = SensitiveStrings.load(bcfg["paths"]["sensitive_strings"])
+    assert scan(ss, [out / "runs", out / "req"])["leaks"] == 0
 
 
 def test_wipe_refuses_outside_allowed_root(setup, tmp_path):

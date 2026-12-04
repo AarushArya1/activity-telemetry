@@ -15,13 +15,22 @@ from typing import Iterable
 TEXT_SUFFIXES = {".json", ".txt", ".md", ".csv", ".jsonl", ".log"}
 
 
+SEP = r"(?:\s+|\+|%20|_|-)"          # a space in a term also matches URL/file-name separators
+
+
+def term_pattern(term: str) -> str:
+    """Regex body for one term: spaces match `+`, `%20`, `_`, `-`; `@` also matches `%40`."""
+    words = [re.escape(w).replace("@", "(?:@|%40)") for w in term.split()]
+    return SEP.join(words)
+
+
 class SensitiveStrings:
     """Case-insensitive matcher. A term must not be glued to letters/digits on either side,
     so a short name does not match inside an unrelated word."""
 
     def __init__(self, terms: list[tuple[int, str]]):
         self.terms = terms                                   # (line number, term)
-        self._res = [(ln, re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", re.I))
+        self._res = [(ln, re.compile(r"(?<![A-Za-z0-9])" + term_pattern(t) + r"(?![A-Za-z0-9])", re.I))
                      for ln, t in terms]
 
     @classmethod
@@ -32,6 +41,15 @@ class SensitiveStrings:
         terms = [(i, line.strip()) for i, line in enumerate(path.read_text().splitlines(), 1)
                  if line.strip() and not line.strip().startswith("#")]
         return cls(terms)
+
+    def scrub(self, text: str, repl: str = "<PERSON>") -> tuple[str, int]:
+        """Replace every term (same matching rule as the leak check, longest first) with `repl`."""
+        if not self.terms:
+            return text, 0
+        if not hasattr(self, "_all"):
+            alts = "|".join(term_pattern(t) for t in sorted({t for _, t in self.terms}, key=len, reverse=True))
+            self._all = re.compile(r"(?<![A-Za-z0-9])(?:" + alts + r")(?![A-Za-z0-9])", re.I)
+        return self._all.subn(repl, text)
 
     def count(self, text: str) -> int:
         return sum(len(r.findall(text)) for _, r in self._res)

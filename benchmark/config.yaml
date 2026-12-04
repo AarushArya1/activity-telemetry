@@ -54,6 +54,8 @@ days: all                            # all = every day in the export (oldest fir
 runs_dir: outputs/benchmark/runs     # fresh, wiped at the start of every `run` so history is reproducible
 requests_dir: outputs/llm_requests   # every LLM request payload, for the leak check (gitignored)
 block_on_leak: true                  # refuse to send a request containing a sensitive string
+scrub_sensitive: true                # replace sensitive_strings.txt entries with <PERSON> in the input events
+                                     # (and the judge's true steps) before the frozen pipeline runs
 
 # --- Judge (B4, §5.5) -------------------------------------------------------------------
 # Same vendor and model as the LLM method (GEMINI_API_KEY). The judge is blind to which method

@@ -259,3 +259,19 @@ def test_continuation_link_is_not_an_invented_workflow(log, bcfg):
     # but two wrongly-labelled verifiable tasks linked together are invented
     bad = [pred_from_true(t6, "X1", label=B61), pred_from_true(log.tasks["T02"], "X2", label=B61, repeat_of="X1")]
     assert _score(log, bcfg, bad)["inventory"]["invented_workflows"] == 1
+
+
+def test_scrub_matches_leak_rule_including_urls_and_underscores():
+    import pandas as pd
+    from benchmark.leaks import SensitiveStrings
+    from benchmark.scrub import scrub_events
+    ss = SensitiveStrings([(1, "Zeph Quayle"), (2, "zq77"), (3, "qxuser")])
+    ev = pd.DataFrame({"title": ["chat with zeph quayle", "qxuser_resume.pdf", "Notes"],
+                       "url": ["https://www.google.com/search?q=Zeph+Quayle", "https://instagram.com/stories/zq77/123",
+                               None],
+                       "domain": ["google.com", "instagram.com", None], "app": ["Chrome", "Preview", "Notes"]})
+    out, counts = scrub_events(ev, ss)
+    text = " ".join(str(v) for v in out[["title", "url"]].to_numpy().ravel())
+    assert ss.count(text) == 0 and counts["title"] == 2 and counts["url"] == 2
+    assert "zeph" not in text.lower() and list(out["domain"])[:2] == ["google.com", "instagram.com"]
+    assert out.loc[2, "title"] == "Notes"
