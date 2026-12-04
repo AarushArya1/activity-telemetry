@@ -9,7 +9,7 @@ freeze_paths: [src/workflow_recon/, prompts/, config.yaml]   # must be unchanged
 # Chosen on the DEV SET ONLY with `python -m benchmark sweep` before scoring the test set.
 # A single float applies to every method; a mapping {method: float} sets one per method.
 # Never change it after seeing test results.
-confidence_threshold: 0.30
+confidence_threshold: {sequence_mining: 0.10, llm: 0.0}   # dev sweep 2026-12-04: best dev F1 per method
 
 # --- Sets ---------------------------------------------------------------------
 dev_ids:  [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17]
