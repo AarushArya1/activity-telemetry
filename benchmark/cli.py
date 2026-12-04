@@ -194,7 +194,12 @@ def cmd_judge_check(args, bcfg) -> int:
                 if log.tasks[tid].steps and by_id[mt.pred_id].steps:
                     pool.append((m, tid, mt.pred_id))
         pool.sort()
-        sample = random.Random(bcfg["judge_check_seed"]).sample(pool, min(bcfg["judge_check_n"], len(pool)))
+        used = set()                                     # earlier samples (judge_check_exclude: key files)
+        for kp in bcfg.get("judge_check_exclude") or []:
+            used |= {(k["method"], k["task_id"], k["pred_id"]) for k in json.loads(rpath(kp).read_text()).values()}
+        pool = [p for p in pool if p not in used]
+        print(f"pool: {len(pool)} (method, task) pairs" + (f" after excluding {len(used)} already sampled" if used else ""))
+        sample =random.Random(bcfg["judge_check_seed"]).sample(pool, min(bcfg["judge_check_n"], len(pool)))
         key, rows = {}, []
         for i, (m, tid, pid) in enumerate(sample, 1):   # method names are hidden from the labeller
             pred = next(p for p in mruns[m].tasks if p.task_id == pid)
