@@ -136,3 +136,30 @@ def test_wipe_refuses_outside_allowed_root(setup, tmp_path):
     bcfg["runs_dir"] = str(tmp_path / "elsewhere")
     with pytest.raises(RuntimeError, match="refusing to wipe"):
         run_all(bcfg, fz, method_cfg=cfg, llm_provider=EmptyLLM(), allowed_root=out, log=lambda *_: None)
+
+
+class QuotaLLM(EmptyLLM):
+    """Fails every call the way an exhausted Gemini quota does."""
+
+    def generate_json(self, system, user, schema, max_tokens):
+        from workflow_recon.llm import LLMError
+        raise LLMError("Gemini quota exhausted (429) after retries")
+
+
+def test_failed_chunks_are_recorded_and_block_scoring(setup):
+    from benchmark.cli import _completeness_gate, failed_chunks
+    bcfg, cfg, fz, out = setup
+    man = run_all(bcfg, fz, method_cfg=cfg, llm_provider=QuotaLLM(), allowed_root=out.parent, log=lambda *_: None)
+    assert set(man["llm_chunks_failed"]) == {"2026-12-01", "2026-12-02"}
+    mruns = {m: load_method_runs(bcfg["runs_dir"], m) for m in bcfg["methods"]}
+    assert failed_chunks(mruns) == {"llm": ["2026-12-01", "2026-12-02"]}
+    with pytest.raises(SystemExit) as e:
+        _completeness_gate(mruns, type("A", (), {"allow_incomplete": False})())
+    assert e.value.code == 5
+    assert _completeness_gate(mruns, type("A", (), {"allow_incomplete": True})())
+
+
+def test_clean_run_records_no_failed_chunks(setup):
+    bcfg, cfg, fz, out = setup
+    man = run_all(bcfg, fz, method_cfg=cfg, llm_provider=EmptyLLM(), allowed_root=out.parent, log=lambda *_: None)
+    assert man["llm_chunks_failed"] == {}

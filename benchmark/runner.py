@@ -81,6 +81,7 @@ def run_all(bcfg: dict, freeze: FreezeStatus, method_cfg: dict | None = None, ex
                 "days": bcfg.get("days", "all"),
                 "scrub": {"enabled": bool(bcfg.get("scrub_sensitive", True)), "replacements": scrub_counts},
                 "windows": []}
+    failed: dict[str, int] = {}
     for w in windows:
         prep = prepare_window(events, w, cfg, priv)
         row = {"window_id": w.window_id, "segments": int(len(prep.segments)), "runtime_s": {}}
@@ -99,12 +100,16 @@ def run_all(bcfg: dict, freeze: FreezeStatus, method_cfg: dict | None = None, ex
             p = run_path(runs_dir, m, w.window_id)
             p.write_text(run.model_dump_json(indent=2))
             row["runtime_s"][m] = round(dt, 3)
+            nf = int((run.params.get("stats") or {}).get("chunks_failed", 0) or 0)
+            if nf:
+                failed[w.window_id] = failed.get(w.window_id, 0) + nf
             log(f"  {w.window_id} {m:<16} {len(run.tasks):>3} tasks  {dt:6.1f}s"
                 + (f"  ({len(run.warnings)} warning(s))" if run.warnings else ""))
         manifest["windows"].append(row)
     if provider is not None:
         manifest["llm_requests"] = {"calls": provider.calls, "served_from_cache": provider.cached_calls,
                                     "usage": provider.usage}
+    manifest["llm_chunks_failed"] = failed
     manifest["finished_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     out = runs_dir / "manifest.json"
     out.write_text(json.dumps(manifest, indent=2))

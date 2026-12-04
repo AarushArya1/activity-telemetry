@@ -60,6 +60,31 @@ def _method_runs(bcfg, methods=None):
     return out
 
 
+def failed_chunks(mruns) -> dict[str, list[str]]:
+    """{method: [window_id, ...]} for saved runs where an LLM chunk failed (API error, quota...)."""
+    from workflow_recon.schema import window_id_for
+    out = {}
+    for m, mr in mruns.items():
+        days = [window_id_for(r.window_start, r.window_end) for r in mr.runs
+                if int((r.params.get("stats") or {}).get("chunks_failed", 0) or 0) > 0]
+        if days:
+            out[m] = sorted(days)
+    return out
+
+
+def _completeness_gate(mruns, args) -> dict[str, list[str]]:
+    bad = failed_chunks(mruns)
+    if bad:
+        msg = "; ".join(f"{m}: chunk(s) failed on {len(d)} day(s) ({', '.join(d)})" for m, d in bad.items())
+        if not getattr(args, "allow_incomplete", False):
+            print(f"error: incomplete runs — {msg}\nRe-run `python -m benchmark run` (successful LLM calls are "
+                  "cached) until no chunk fails.", file=sys.stderr)
+            raise SystemExit(5)
+        print(f"WARNING: incomplete runs — {msg}\nOutputs will be stamped INCOMPLETE — NOT FOR REPORTING.",
+              file=sys.stderr)
+    return bad
+
+
 # ------------------------------------------------------------------ commands
 
 def cmd_validate(args, bcfg) -> int:
@@ -97,6 +122,13 @@ def cmd_run(args, bcfg) -> int:
     if "llm_requests" in man:
         r = man["llm_requests"]
         print(f"LLM: {r['calls']} request(s), {r['served_from_cache']} from cache")
+    failed = man.get("llm_chunks_failed", {})
+    if failed:
+        print(f"error: LLM chunk(s) failed on {len(failed)} day(s): "
+              + ", ".join(f"{d} ({n})" for d, n in failed.items())
+              + "\nThis run is INCOMPLETE. Re-run (successful calls are cached) until no chunk fails.",
+              file=sys.stderr)
+        return 5
     return 0
 
 
@@ -106,6 +138,7 @@ def cmd_sweep(args, bcfg) -> int:
     dev = set(log.ids("dev"))
     dev_true = [log.tasks[t] for t in sorted(dev, key=lambda t: log.tasks[t].start)]
     mruns = _method_runs(bcfg, [m for m in bcfg["methods"] if m != "baseline"])
+    _completeness_gate(mruns, args)
     grid = [round(i * args.step, 4) for i in range(int(round(1 / args.step)) + 1)]
     rows = []
     for m, mr in mruns.items():
@@ -204,6 +237,7 @@ def cmd_score(args, bcfg) -> int:
     log = _log(bcfg)
     cfg = load_config()
     mruns = _method_runs(bcfg)
+    incomplete = _completeness_gate(mruns, args)
     thresholds = {m: threshold_for(bcfg, m) for m in mruns}
     variants = build_variants(mruns, thresholds)
     ss = SensitiveStrings.load(rpath(bcfg["paths"]["sensitive_strings"]))
@@ -214,6 +248,7 @@ def cmd_score(args, bcfg) -> int:
     results = rpath(bcfg["paths"]["results"])
     debug = results / "debug"
     S["freeze"] = st.as_dict()
+    S["incomplete"] = incomplete
     S["scored_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     S["judge"].update(model=None if judge is None else bcfg["judge_model"],
                       provider=bcfg["judge_provider"], prompt_version=bcfg["judge_prompt_version"],
@@ -294,10 +329,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--allow-unfrozen", action="store_true")
     p = sub.add_parser("sweep")
     p.add_argument("--step", type=float, default=0.05)
+    p.add_argument("--allow-incomplete", action="store_true", help="debugging only: sweep despite failed LLM chunks")
     p = sub.add_parser("judge-check")
     p.add_argument("action", choices=["export", "score"])
     p = sub.add_parser("score")
     p.add_argument("--allow-unfrozen", action="store_true")
+    p.add_argument("--allow-incomplete", action="store_true",
+                   help="debugging only: score despite failed LLM chunks; stamped INCOMPLETE")
     p.add_argument("--no-judge", action="store_true", help="skip B4 (no API calls); step metrics become n/a")
     p = sub.add_parser("leaks")
     p.add_argument("--debug-lines", action="store_true", help="print sensitive_strings.txt LINE NUMBERS per file")

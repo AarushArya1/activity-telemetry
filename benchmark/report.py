@@ -88,6 +88,9 @@ def render_tables(summary: dict, bcfg: dict) -> str:
     out = ["# Benchmark results", ""]
     if not fr.get("frozen", False):
         out += ["> **UNFROZEN — NOT FOR REPORTING.** " + "; ".join(fr.get("problems", [])), ""]
+    if summary.get("incomplete"):
+        out += ["> **INCOMPLETE — NOT FOR REPORTING.** LLM chunks failed on: "
+                + "; ".join(f"{m}: {', '.join(d)}" for m, d in summary["incomplete"].items()), ""]
     dev, test = bcfg["dev_ids"], bcfg["test_ids"]
     out += [f"**Sets:** **All** = {dev[0]}–{test[-1]} (development + test). **Test** = {test[0]}–{test[-1]} only "
             f"(unseen while building the methods). Methods frozen at `{(fr.get('methods_commit') or 'n/a')[:12]}`.",
