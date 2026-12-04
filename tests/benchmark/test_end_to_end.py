@@ -149,14 +149,25 @@ class QuotaLLM(EmptyLLM):
 def test_failed_chunks_are_recorded_and_block_scoring(setup):
     from benchmark.cli import _completeness_gate, failed_chunks
     bcfg, cfg, fz, out = setup
+    bcfg["stop_on_failed_chunk"] = False
     man = run_all(bcfg, fz, method_cfg=cfg, llm_provider=QuotaLLM(), allowed_root=out.parent, log=lambda *_: None)
     assert set(man["llm_chunks_failed"]) == {"2026-12-01", "2026-12-02"}
     mruns = {m: load_method_runs(bcfg["runs_dir"], m) for m in bcfg["methods"]}
     assert failed_chunks(mruns) == {"llm": ["2026-12-01", "2026-12-02"]}
     with pytest.raises(SystemExit) as e:
-        _completeness_gate(mruns, type("A", (), {"allow_incomplete": False})())
+        _completeness_gate(mruns, type("A", (), {"allow_incomplete": False})(), bcfg)
     assert e.value.code == 5
-    assert _completeness_gate(mruns, type("A", (), {"allow_incomplete": True})())
+    assert _completeness_gate(mruns, type("A", (), {"allow_incomplete": True})(), bcfg)
+
+
+def test_run_stops_at_first_failed_day_and_gate_catches_missing_days(setup):
+    from benchmark.cli import _completeness_gate
+    bcfg, cfg, fz, out = setup
+    man = run_all(bcfg, fz, method_cfg=cfg, llm_provider=QuotaLLM(), allowed_root=out.parent, log=lambda *_: None)
+    assert man["stopped_early_at"] == "2026-12-01" and len(man["windows"]) == 1
+    mruns = {m: load_method_runs(bcfg["runs_dir"], m) for m in bcfg["methods"]}
+    bad = _completeness_gate(mruns, type("A", (), {"allow_incomplete": True})(), bcfg)
+    assert "stopped early" in bad["run"][0]
 
 
 def test_clean_run_records_no_failed_chunks(setup):

@@ -72,8 +72,14 @@ def failed_chunks(mruns) -> dict[str, list[str]]:
     return out
 
 
-def _completeness_gate(mruns, args) -> dict[str, list[str]]:
+def _completeness_gate(mruns, args, bcfg=None) -> dict[str, list[str]]:
     bad = failed_chunks(mruns)
+    man = rpath(bcfg["runs_dir"]) / "manifest.json" if bcfg else None
+    if man is None or not man.exists():
+        if bcfg:
+            bad["run"] = ["no manifest.json: the run did not finish"]
+    elif json.loads(man.read_text()).get("stopped_early_at"):
+        bad["run"] = [f"stopped early at {json.loads(man.read_text())['stopped_early_at']}"]
     if bad:
         msg = "; ".join(f"{m}: chunk(s) failed on {len(d)} day(s) ({', '.join(d)})" for m, d in bad.items())
         if not getattr(args, "allow_incomplete", False):
@@ -138,7 +144,7 @@ def cmd_sweep(args, bcfg) -> int:
     dev = set(log.ids("dev"))
     dev_true = [log.tasks[t] for t in sorted(dev, key=lambda t: log.tasks[t].start)]
     mruns = _method_runs(bcfg, [m for m in bcfg["methods"] if m != "baseline"])
-    _completeness_gate(mruns, args)
+    _completeness_gate(mruns, args, bcfg)
     grid = [round(i * args.step, 4) for i in range(int(round(1 / args.step)) + 1)]
     rows = []
     for m, mr in mruns.items():
@@ -237,7 +243,7 @@ def cmd_score(args, bcfg) -> int:
     log = _log(bcfg)
     cfg = load_config()
     mruns = _method_runs(bcfg)
-    incomplete = _completeness_gate(mruns, args)
+    incomplete = _completeness_gate(mruns, args, bcfg)
     thresholds = {m: threshold_for(bcfg, m) for m in mruns}
     variants = build_variants(mruns, thresholds)
     ss = SensitiveStrings.load(rpath(bcfg["paths"]["sensitive_strings"]))

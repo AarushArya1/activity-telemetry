@@ -106,6 +106,12 @@ def run_all(bcfg: dict, freeze: FreezeStatus, method_cfg: dict | None = None, ex
             log(f"  {w.window_id} {m:<16} {len(run.tasks):>3} tasks  {dt:6.1f}s"
                 + (f"  ({len(run.warnings)} warning(s))" if run.warnings else ""))
         manifest["windows"].append(row)
+        if failed.get(w.window_id) and bcfg.get("stop_on_failed_chunk", True):
+            # later days' prompts include this day's tasks, so continuing would only produce
+            # calls that must be redone; stop here and let a re-run resume from the cache
+            manifest["stopped_early_at"] = w.window_id
+            log(f"stopping: LLM chunk(s) failed on {w.window_id}; re-run to resume from the cache")
+            break
     if provider is not None:
         manifest["llm_requests"] = {"calls": provider.calls, "served_from_cache": provider.cached_calls,
                                     "usage": provider.usage}
