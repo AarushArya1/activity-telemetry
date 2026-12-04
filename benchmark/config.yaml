@@ -27,15 +27,20 @@ iou_threshold: 0.5
 b3_min_piece_s: 60                   # clipped predicted pieces shorter than this are ignored
 b3_correct_share: 0.5                # share of a clipped piece that must overlap same-label truth
 exclude_repeat_labels: [Entertainment, Private, Other]   # never form true repeat pairs
-continuations: [[T15, T17], [T18, T20]]                  # same sitting, not repeats
+continuations:
+  - [T15, T17]   # 61A project, split by break T16
+  - [T18, T20]   # 61B project, split by break T19 (full block, Nov 25)
 
-workflow_names:                      # display names for Table 1, keyed by first instance
-  T03: Internship application
-  T01: 61A lecture review
-  T09: 61A homework / project
-  T11: 61B Project 5B
-  T06: Dart (startup) work
-  T25: Orcapo benchmark work         # update to the real first Orcapo test task
+
+workflow_names:
+  T03: Internship application        # T03, T05, T08, T21, T25
+  T01: 61A lecture review            # T01, T07, T14
+  T09: 61A homework / project        # T09, T15
+  T11: 61B Project 5B                # T11, T12, T18
+  T06: Dart (startup) work           # T06, T23
+  T10: Email / messages check        # T10, T26
+  T24: Orcapo benchmark work         # T24, T27  (new in test set)
+
 new_in_test_suffix: " *(new in test)*"   # appended when every instance is a test task
 
 # One plain-English line per method describing up to 2 invented workflows, written BY HAND
@@ -67,7 +72,7 @@ judge_check_max_disagreement: 0.2    # > 1 in 5 step decisions -> fix the judge 
 
 # USD per million tokens. Fill in from the provider's current price list before reporting cost.
 price_table:
-  gemini-3.8-flash: {input_per_mtok: null, output_per_mtok: null}
+  gemini-3.8-flash: {input_per_mtok: 0.75, output_per_mtok: 3.75}
 
 # --- Inputs / outputs -------------------------------------------------------
 paths:
