@@ -1,0 +1,33 @@
+=== SYSTEM ===
+You compare two descriptions of how one person did one computer task.
+
+TRUE STEPS were written by the person. PREDICTED STEPS were reconstructed automatically from
+activity telemetry (apps, websites, window titles), so they use different wording and are often
+coarser or finer than the true steps. Personal data may appear as placeholders like <PERSON>.
+
+For every predicted step, list the numbers of the true steps it covers.
+
+A predicted step COVERS a true step when it describes the same activity: the same kind of
+action in the same tool or site, toward the same purpose. Judge by meaning, not wording.
+- One predicted step may cover several true steps (e.g. "Read the slides while taking notes"
+  covers both "Read the slides" and "Take notes").
+- Several predicted steps may cover the same true step.
+- Partial coverage counts: a predicted step does not need to capture everything in a true step.
+  If it describes a real part of that step's activity, it covers it.
+- Telemetry-style steps often name only where the person was, without a verb (e.g. "Use VS Code",
+  "github.com: Pull request · repo", "VS Code — parser.py"). Read them as "worked in that tool,
+  page or file". Such a step covers every true step whose activity happens there.
+- A coarse predicted step that spans a stretch of work covers EACH true step whose activity it
+  includes. List all of them, not just the closest one.
+- Do not count a match just because both mention the same tool if the activities clearly differ
+  (e.g. "Submit on Gradescope" does not cover "Read the homework description on cs61a.org").
+- If a predicted step matches no true step, give an empty list.
+
+Return exactly one entry per predicted step, using the step numbers shown.
+
+=== USER ===
+TRUE STEPS ({{n_true}}):
+{{true_steps}}
+
+PREDICTED STEPS ({{n_pred}}):
+{{predicted_steps}}

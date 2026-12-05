@@ -216,30 +216,39 @@ def cmd_judge_check(args, bcfg) -> int:
               "Fill `your_covers` with the true step numbers each predicted step covers "
               "(e.g. '1;3', blank = none), then run `python -m benchmark judge-check score`.")
         return 0
-    key = json.loads(key_path.read_text())
-    with open(items_path) as f:
-        rows = list(csv.DictReader(f))
-    mruns = _method_runs(bcfg, sorted({k["method"] for k in key.values()}))
-    decisions = disagree = 0
-    for item, k in key.items():
-        pred = next(p for p in mruns[k["method"]].tasks if p.task_id == k["pred_id"])
-        j = judge.judge(log.tasks[k["task_id"]].steps, [s.description for s in pred.steps])
-        human = {int(r["predicted_step_no"]): {int(x) for x in r["your_covers"].replace(",", ";").split(";") if x.strip()}
-                 for r in rows if r["item"] == item}
-        if j.coverage is None:
-            continue
-        for i, cov in enumerate(j.coverage, 1):
-            decisions += 1
-            disagree += {c + 1 for c in cov} != human.get(i, set())
+    # judge_check_samples: hand-labelled sample folders (each with judge_check_key.json + _items.csv),
+    # pooled into one result; default = the current export in results/debug/
+    sample_dirs = [rpath(d) for d in bcfg.get("judge_check_samples") or []] or [debug]
+    decisions = disagree = n_items = 0
+    per_sample = {}
+    for sd in sample_dirs:
+        key = json.loads((sd / "judge_check_key.json").read_text())
+        with open(sd / "judge_check_items.csv") as f:
+            rows = list(csv.DictReader(f))
+        mruns = _method_runs(bcfg, sorted({k["method"] for k in key.values()}))
+        sd_dec = sd_dis = 0
+        for item, k in key.items():
+            pred = next(p for p in mruns[k["method"]].tasks if p.task_id == k["pred_id"])
+            j = judge.judge(log.tasks[k["task_id"]].steps, [s.description for s in pred.steps])
+            human = {int(r["predicted_step_no"]): {int(x) for x in r["your_covers"].replace(",", ";").split(";") if x.strip()}
+                     for r in rows if r["item"] == item}
+            if j.coverage is None:
+                continue
+            for i, cov in enumerate(j.coverage, 1):
+                sd_dec += 1
+                sd_dis += {c + 1 for c in cov} != human.get(i, set())
+        per_sample[sd.name] = {"items": len(key), "decisions": sd_dec, "disagreements": sd_dis}
+        decisions, disagree, n_items = decisions + sd_dec, disagree + sd_dis, n_items + len(key)
     rate = disagree / decisions if decisions else None
-    res = {"prompt_version": bcfg["judge_prompt_version"], "model": bcfg["judge_model"], "items": len(key),
+    res = {"prompt_version": bcfg["judge_prompt_version"], "model": bcfg["judge_model"], "items": n_items,
            "decisions": decisions, "disagreements": disagree, "disagreement": rate,
-           "pass": rate is not None and rate <= bcfg["judge_check_max_disagreement"]}
+           "pass": rate is not None and rate <= bcfg["judge_check_max_disagreement"],
+           "samples": per_sample}
     write_json(res, rpath(bcfg["paths"]["results"]) / "judge_check.json")
     print(json.dumps(res, indent=2))
     if not res["pass"]:
-        print("judge disagrees too often: write benchmark/prompts/judge_v2.txt, set judge_prompt_version: v2, "
-              "and re-run the check.")
+        print("judge disagrees with the hand labels more than judge_check_max_disagreement allows; "
+              "report this next to the step metrics (see benchmark/prompts/JUDGE_HISTORY.md).")
     return 0
 
 

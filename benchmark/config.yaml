@@ -67,11 +67,14 @@ judge_model: gemini-3.8-flash
 judge_effort: high                   # anthropic only (ignored for gemini)
 judge_temperature: null              # current models reject / discourage temperature; the cache makes it deterministic
 judge_max_tokens: 8000
-judge_prompt_version: v2           # v1 failed the hand check 2026-12-04 (9/38 = 0.237)
+judge_prompt_version: v1             # FINAL. v2/v3a/v3b scored worse on the hand check; see benchmark/prompts/JUDGE_HISTORY.md
 judge_cache_dir: .cache/judge
 judge_check_n: 10
 judge_check_seed: 8                  # sample 2 (fresh check of judge_v2); sample 1 used seed 7
 judge_check_exclude: [results/debug/judge_check_sample1/judge_check_key.json]   # never re-sample these
+judge_check_samples:                 # hand-labelled samples pooled by `judge-check score`
+  - results/debug/judge_check_sample1
+  - results/debug/judge_check_sample2
 judge_check_max_disagreement: 0.2    # > 1 in 5 step decisions -> fix the judge prompt (judge_v2)
 
 # USD per million tokens. Fill in from the provider's current price list before reporting cost.

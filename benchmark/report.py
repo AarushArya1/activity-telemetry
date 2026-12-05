@@ -162,7 +162,10 @@ def render_tables(summary: dict, bcfg: dict) -> str:
                  f"Judge: `{j.get('model', 'n/a')}`")
             + f", prompt `judge_{j.get('prompt_version', 'n/a')}`, "
             f"{j.get('errors_unfiltered_variants', 0)} judge error(s) excluded"
-            + (f", hand-check disagreement {f2(j['check']['disagreement'])}" if j.get("check") else
+            + (f", hand-check disagreement {f2(j['check']['disagreement'])} "
+               f"({j['check']['disagreements']}/{j['check']['decisions']} step decisions, {j['check']['items']} tasks; "
+               f"{'within' if j['check']['pass'] else 'ABOVE'} the {f2(bcfg.get('judge_check_max_disagreement'))} bar)"
+               if j.get("check") else
                ", hand-check not yet done") + ".",
             f"Confidence threshold: {bcfg.get('confidence_threshold')} (chosen on the dev set).",
             "", "Limitations: one person, ~27 tasks, ~5 fully logged hours.", ""]
