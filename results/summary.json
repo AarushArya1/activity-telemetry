@@ -1,0 +1,1420 @@
+{
+  "variants": {
+    "baseline": {
+      "display": "Baseline (dominant app)",
+      "method": "baseline",
+      "filtered": false,
+      "threshold": null,
+      "available": true,
+      "note": "",
+      "has_steps": false,
+      "n_predicted_tasks": 7156,
+      "all": {
+        "b1": {
+          "accuracy": 0.6182212581344902,
+          "macro_f1": 0.57980761003464,
+          "per_label_f1": {
+            "CS 61A Notes/Homework": 0.5953177257525084,
+            "CS 61B Homework/Projects": 0.9206349206349206,
+            "Dart (Startup) Work": 0.2822085889570552,
+            "Email / Slack / Social Media": 0.16666666666666666,
+            "Entertainment": 0.8016877637130801,
+            "Internship application": 0.9214659685863874,
+            "Orcapo tracking work": 0.6122448979591837,
+            "Other": 0.08727272727272728,
+            "Quantum Computing @ Berkeley": 0.8307692307692308
+          },
+          "slots": 922
+        },
+        "b2": {
+          "task_recall": 0.0,
+          "matched": 0,
+          "true": 27,
+          "median_abs_start_err_min": null,
+          "median_abs_end_err_min": null
+        },
+        "b3": {
+          "task_precision": 0.796875,
+          "invented_per_hr": 2.689655172413793,
+          "correct": 51,
+          "invented": 13,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        }
+      },
+      "test": {
+        "b1": {
+          "accuracy": 0.712707182320442,
+          "macro_f1": 0.6822212942749236,
+          "per_label_f1": {
+            "CS 61B Homework/Projects": 0.9065420560747663,
+            "Dart (Startup) Work": 0.4931506849315068,
+            "Email / Slack / Social Media": 0.21052631578947367,
+            "Entertainment": 0.9312169312169312,
+            "Internship application": 0.8771929824561403,
+            "Orcapo tracking work": 0.6746987951807228
+          },
+          "slots": 362
+        },
+        "b2": {
+          "task_recall": 0.0,
+          "matched": 0,
+          "true": 10,
+          "median_abs_start_err_min": null,
+          "median_abs_end_err_min": null
+        },
+        "b3": {
+          "task_precision": 0.796875,
+          "invented_per_hr": 2.689655172413793,
+          "correct": 51,
+          "invented": 13,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        }
+      }
+    },
+    "sequence_mining": {
+      "display": "Sequence mining",
+      "method": "sequence_mining",
+      "filtered": false,
+      "threshold": null,
+      "available": true,
+      "note": "",
+      "has_steps": true,
+      "n_predicted_tasks": 469,
+      "all": {
+        "b1": {
+          "accuracy": 0.824295010845987,
+          "macro_f1": 0.6714711244920398,
+          "per_label_f1": {
+            "CS 61A Notes/Homework": 0.95260663507109,
+            "CS 61B Homework/Projects": 0.9957627118644068,
+            "Dart (Startup) Work": 0.5104166666666666,
+            "Email / Slack / Social Media": 0.15730337078651685,
+            "Entertainment": 0.9122807017543859,
+            "Internship application": 0.964824120603015,
+            "Orcapo tracking work": 0.6611570247933884,
+            "Other": 0.0,
+            "Quantum Computing @ Berkeley": 0.8888888888888888
+          },
+          "slots": 922
+        },
+        "b2": {
+          "task_recall": 0.6666666666666666,
+          "matched": 18,
+          "true": 27,
+          "median_abs_start_err_min": 0.7332833329836528,
+          "median_abs_end_err_min": 1.6184583167235056
+        },
+        "b3": {
+          "task_precision": 0.75,
+          "invented_per_hr": 0.4137931034482759,
+          "correct": 6,
+          "invented": 2,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.8802083333333334,
+          "step_precision": 0.8354166666666667,
+          "tasks_scored": 16,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "predicted_pairs": 1,
+          "true_pairs": 20,
+          "correct_pairs": 0,
+          "continuation_links_made": []
+        }
+      },
+      "test": {
+        "b1": {
+          "accuracy": 0.8397790055248618,
+          "macro_f1": 0.7356424338332234,
+          "per_label_f1": {
+            "CS 61B Homework/Projects": 0.9956709956709957,
+            "Dart (Startup) Work": 0.47368421052631576,
+            "Email / Slack / Social Media": 0.15384615384615385,
+            "Entertainment": 0.9797979797979798,
+            "Internship application": 0.96875,
+            "Orcapo tracking work": 0.8421052631578947
+          },
+          "slots": 362
+        },
+        "b2": {
+          "task_recall": 0.7,
+          "matched": 7,
+          "true": 10,
+          "median_abs_start_err_min": 0.5954666495323181,
+          "median_abs_end_err_min": 0.9074166496594747
+        },
+        "b3": {
+          "task_precision": 0.75,
+          "invented_per_hr": 0.4137931034482759,
+          "correct": 6,
+          "invented": 2,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.8333333333333334,
+          "step_precision": 0.9333333333333332,
+          "tasks_scored": 6,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "predicted_pairs": 1,
+          "true_pairs": 12,
+          "correct_pairs": 0,
+          "continuation_links_made": []
+        }
+      },
+      "inventory": {
+        "rows": [
+          {
+            "root": "T03",
+            "name": "Internship application",
+            "instances": [
+              "T03",
+              "T05",
+              "T08",
+              "T21",
+              "T25"
+            ],
+            "test_ids": [
+              "T21",
+              "T25"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 1.0,
+            "true_min": 101.0,
+            "pred_min": 104.62204998333333,
+            "new_in_test": false
+          },
+          {
+            "root": "T01",
+            "name": "61A lecture review",
+            "instances": [
+              "T01",
+              "T07",
+              "T14"
+            ],
+            "test_ids": [],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.875,
+            "true_min": 101.0,
+            "pred_min": 66.3147333,
+            "new_in_test": false
+          },
+          {
+            "root": "T09",
+            "name": "61A homework / project",
+            "instances": [
+              "T09",
+              "T15"
+            ],
+            "test_ids": [],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.3333333333333333,
+            "true_min": 96.0,
+            "pred_min": 39.523916666666665,
+            "new_in_test": false
+          },
+          {
+            "root": "T11",
+            "name": "61B Project 5B",
+            "instances": [
+              "T11",
+              "T12",
+              "T18"
+            ],
+            "test_ids": [
+              "T18"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.7777777777777778,
+            "true_min": 158.0,
+            "pred_min": 173.65236668333333,
+            "new_in_test": false
+          },
+          {
+            "root": "T06",
+            "name": "Dart (startup) work",
+            "instances": [
+              "T06",
+              "T23"
+            ],
+            "test_ids": [
+              "T23"
+            ],
+            "linked": 0,
+            "found": false,
+            "avg_step_recall": null,
+            "true_min": 138.0,
+            "pred_min": 0,
+            "new_in_test": false
+          },
+          {
+            "root": "T10",
+            "name": "Email / messages check",
+            "instances": [
+              "T10",
+              "T26"
+            ],
+            "test_ids": [
+              "T26"
+            ],
+            "linked": 0,
+            "found": false,
+            "avg_step_recall": null,
+            "true_min": 12.0,
+            "pred_min": 0,
+            "new_in_test": false
+          },
+          {
+            "root": "T24",
+            "name": "Orcapo benchmark work",
+            "instances": [
+              "T24",
+              "T27"
+            ],
+            "test_ids": [
+              "T24",
+              "T27"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 1.0,
+            "true_min": 55.0,
+            "pred_min": 15.540649983333333,
+            "new_in_test": true
+          }
+        ],
+        "invented_workflows": 2,
+        "invented_workflows_incl_unverifiable": 50
+      },
+      "continuations": [
+        {
+          "pair": [
+            "T15",
+            "T17"
+          ],
+          "parts_found": [
+            false,
+            true
+          ],
+          "break_tasks": [
+            "T16"
+          ],
+          "break_found": [
+            true
+          ]
+        },
+        {
+          "pair": [
+            "T18",
+            "T20"
+          ],
+          "parts_found": [
+            true,
+            true
+          ],
+          "break_tasks": [
+            "T19"
+          ],
+          "break_found": [
+            true
+          ]
+        }
+      ]
+    },
+    "sequence_mining+filter": {
+      "display": "Sequence mining + conf. filter",
+      "method": "sequence_mining",
+      "filtered": true,
+      "threshold": 0.1,
+      "available": true,
+      "note": "",
+      "has_steps": true,
+      "n_predicted_tasks": 342,
+      "all": {
+        "b1": {
+          "accuracy": 0.7950108459869848,
+          "macro_f1": 0.6824022567232872,
+          "per_label_f1": {
+            "CS 61A Notes/Homework": 0.9447236180904522,
+            "CS 61B Homework/Projects": 0.9957627118644068,
+            "Dart (Startup) Work": 0.4540540540540541,
+            "Email / Slack / Social Media": 0.25,
+            "Entertainment": 0.9765258215962441,
+            "Internship application": 0.964824120603015,
+            "Orcapo tracking work": 0.6326530612244898,
+            "Other": 0.0,
+            "Quantum Computing @ Berkeley": 0.9230769230769231
+          },
+          "slots": 922
+        },
+        "b2": {
+          "task_recall": 0.6666666666666666,
+          "matched": 18,
+          "true": 27,
+          "median_abs_start_err_min": 0.7332833329836528,
+          "median_abs_end_err_min": 1.6184583167235056
+        },
+        "b3": {
+          "task_precision": 0.8571428571428571,
+          "invented_per_hr": 0.20689655172413796,
+          "correct": 6,
+          "invented": 1,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.8802083333333334,
+          "step_precision": 0.8354166666666667,
+          "tasks_scored": 16,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "predicted_pairs": 1,
+          "true_pairs": 20,
+          "correct_pairs": 0,
+          "continuation_links_made": []
+        }
+      },
+      "test": {
+        "b1": {
+          "accuracy": 0.8149171270718232,
+          "macro_f1": 0.7192173344647874,
+          "per_label_f1": {
+            "CS 61B Homework/Projects": 0.9956709956709957,
+            "Dart (Startup) Work": 0.47368421052631576,
+            "Email / Slack / Social Media": 0.17647058823529413,
+            "Entertainment": 0.9797979797979798,
+            "Internship application": 0.96875,
+            "Orcapo tracking work": 0.7209302325581395
+          },
+          "slots": 362
+        },
+        "b2": {
+          "task_recall": 0.7,
+          "matched": 7,
+          "true": 10,
+          "median_abs_start_err_min": 0.5954666495323181,
+          "median_abs_end_err_min": 0.9074166496594747
+        },
+        "b3": {
+          "task_precision": 0.8571428571428571,
+          "invented_per_hr": 0.20689655172413796,
+          "correct": 6,
+          "invented": 1,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.8333333333333334,
+          "step_precision": 0.9333333333333332,
+          "tasks_scored": 6,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "predicted_pairs": 1,
+          "true_pairs": 12,
+          "correct_pairs": 0,
+          "continuation_links_made": []
+        }
+      },
+      "inventory": {
+        "rows": [
+          {
+            "root": "T03",
+            "name": "Internship application",
+            "instances": [
+              "T03",
+              "T05",
+              "T08",
+              "T21",
+              "T25"
+            ],
+            "test_ids": [
+              "T21",
+              "T25"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 1.0,
+            "true_min": 101.0,
+            "pred_min": 104.62204998333333,
+            "new_in_test": false
+          },
+          {
+            "root": "T01",
+            "name": "61A lecture review",
+            "instances": [
+              "T01",
+              "T07",
+              "T14"
+            ],
+            "test_ids": [],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.875,
+            "true_min": 101.0,
+            "pred_min": 66.3147333,
+            "new_in_test": false
+          },
+          {
+            "root": "T09",
+            "name": "61A homework / project",
+            "instances": [
+              "T09",
+              "T15"
+            ],
+            "test_ids": [],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.3333333333333333,
+            "true_min": 96.0,
+            "pred_min": 39.523916666666665,
+            "new_in_test": false
+          },
+          {
+            "root": "T11",
+            "name": "61B Project 5B",
+            "instances": [
+              "T11",
+              "T12",
+              "T18"
+            ],
+            "test_ids": [
+              "T18"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.7777777777777778,
+            "true_min": 158.0,
+            "pred_min": 173.65236668333333,
+            "new_in_test": false
+          },
+          {
+            "root": "T06",
+            "name": "Dart (startup) work",
+            "instances": [
+              "T06",
+              "T23"
+            ],
+            "test_ids": [
+              "T23"
+            ],
+            "linked": 0,
+            "found": false,
+            "avg_step_recall": null,
+            "true_min": 138.0,
+            "pred_min": 0,
+            "new_in_test": false
+          },
+          {
+            "root": "T10",
+            "name": "Email / messages check",
+            "instances": [
+              "T10",
+              "T26"
+            ],
+            "test_ids": [
+              "T26"
+            ],
+            "linked": 0,
+            "found": false,
+            "avg_step_recall": null,
+            "true_min": 12.0,
+            "pred_min": 0,
+            "new_in_test": false
+          },
+          {
+            "root": "T24",
+            "name": "Orcapo benchmark work",
+            "instances": [
+              "T24",
+              "T27"
+            ],
+            "test_ids": [
+              "T24",
+              "T27"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 1.0,
+            "true_min": 55.0,
+            "pred_min": 15.540649983333333,
+            "new_in_test": true
+          }
+        ],
+        "invented_workflows": 2,
+        "invented_workflows_incl_unverifiable": 36
+      },
+      "continuations": [
+        {
+          "pair": [
+            "T15",
+            "T17"
+          ],
+          "parts_found": [
+            false,
+            true
+          ],
+          "break_tasks": [
+            "T16"
+          ],
+          "break_found": [
+            true
+          ]
+        },
+        {
+          "pair": [
+            "T18",
+            "T20"
+          ],
+          "parts_found": [
+            true,
+            true
+          ],
+          "break_tasks": [
+            "T19"
+          ],
+          "break_found": [
+            true
+          ]
+        }
+      ]
+    },
+    "llm": {
+      "display": "LLM",
+      "method": "llm",
+      "filtered": false,
+      "threshold": null,
+      "available": true,
+      "note": "",
+      "has_steps": true,
+      "n_predicted_tasks": 205,
+      "all": {
+        "b1": {
+          "accuracy": 0.9316702819956616,
+          "macro_f1": 0.7504644046555452,
+          "per_label_f1": {
+            "CS 61A Notes/Homework": 1.0,
+            "CS 61B Homework/Projects": 0.9957805907172996,
+            "Dart (Startup) Work": 0.8872180451127819,
+            "Email / Slack / Social Media": 0.0,
+            "Entertainment": 0.9809523809523809,
+            "Internship application": 0.970873786407767,
+            "Orcapo tracking work": 0.9193548387096774,
+            "Other": 0.0,
+            "Quantum Computing @ Berkeley": 1.0
+          },
+          "slots": 922
+        },
+        "b2": {
+          "task_recall": 0.8148148148148148,
+          "matched": 22,
+          "true": 27,
+          "median_abs_start_err_min": 0.953133334716161,
+          "median_abs_end_err_min": 2.9144166668256126
+        },
+        "b3": {
+          "task_precision": 1.0,
+          "invented_per_hr": 0.0,
+          "correct": 8,
+          "invented": 0,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.9412280701754385,
+          "step_precision": 0.8223684210526315,
+          "tasks_scored": 19,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.6666666666666666,
+          "pair_recall": 0.5,
+          "predicted_pairs": 15,
+          "true_pairs": 20,
+          "correct_pairs": 10,
+          "continuation_links_made": [
+            [
+              "T15",
+              "T17"
+            ],
+            [
+              "T18",
+              "T20"
+            ]
+          ]
+        }
+      },
+      "test": {
+        "b1": {
+          "accuracy": 0.9392265193370166,
+          "macro_f1": 0.7838679252768346,
+          "per_label_f1": {
+            "CS 61B Homework/Projects": 0.9957081545064378,
+            "Dart (Startup) Work": 0.9137931034482759,
+            "Email / Slack / Social Media": 0.0,
+            "Entertainment": 0.9846153846153847,
+            "Internship application": 0.9090909090909091,
+            "Orcapo tracking work": 0.9
+          },
+          "slots": 362
+        },
+        "b2": {
+          "task_recall": 0.7,
+          "matched": 7,
+          "true": 10,
+          "median_abs_start_err_min": 1.2992666681607565,
+          "median_abs_end_err_min": 2.2035500009854636
+        },
+        "b3": {
+          "task_precision": 1.0,
+          "invented_per_hr": 0.0,
+          "correct": 8,
+          "invented": 0,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.9444444444444445,
+          "step_precision": 0.8680555555555555,
+          "tasks_scored": 6,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.6,
+          "pair_recall": 0.25,
+          "predicted_pairs": 5,
+          "true_pairs": 12,
+          "correct_pairs": 3,
+          "continuation_links_made": [
+            [
+              "T15",
+              "T17"
+            ],
+            [
+              "T18",
+              "T20"
+            ]
+          ]
+        }
+      },
+      "inventory": {
+        "rows": [
+          {
+            "root": "T03",
+            "name": "Internship application",
+            "instances": [
+              "T03",
+              "T05",
+              "T08",
+              "T21",
+              "T25"
+            ],
+            "test_ids": [
+              "T21",
+              "T25"
+            ],
+            "linked": 3,
+            "found": true,
+            "avg_step_recall": 1.0,
+            "true_min": 101.0,
+            "pred_min": 117.39916666666667,
+            "new_in_test": false
+          },
+          {
+            "root": "T01",
+            "name": "61A lecture review",
+            "instances": [
+              "T01",
+              "T07",
+              "T14"
+            ],
+            "test_ids": [],
+            "linked": 3,
+            "found": true,
+            "avg_step_recall": 1.0,
+            "true_min": 101.0,
+            "pred_min": 109.0369,
+            "new_in_test": false
+          },
+          {
+            "root": "T09",
+            "name": "61A homework / project",
+            "instances": [
+              "T09",
+              "T15"
+            ],
+            "test_ids": [],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 1.0,
+            "true_min": 96.0,
+            "pred_min": 107.40873333333333,
+            "new_in_test": false
+          },
+          {
+            "root": "T11",
+            "name": "61B Project 5B",
+            "instances": [
+              "T11",
+              "T12",
+              "T18"
+            ],
+            "test_ids": [
+              "T18"
+            ],
+            "linked": 3,
+            "found": true,
+            "avg_step_recall": 0.8222222222222223,
+            "true_min": 158.0,
+            "pred_min": 172.73935,
+            "new_in_test": false
+          },
+          {
+            "root": "T06",
+            "name": "Dart (startup) work",
+            "instances": [
+              "T06",
+              "T23"
+            ],
+            "test_ids": [
+              "T23"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.875,
+            "true_min": 138.0,
+            "pred_min": 120.75415000000001,
+            "new_in_test": false
+          },
+          {
+            "root": "T10",
+            "name": "Email / messages check",
+            "instances": [
+              "T10",
+              "T26"
+            ],
+            "test_ids": [
+              "T26"
+            ],
+            "linked": 0,
+            "found": false,
+            "avg_step_recall": null,
+            "true_min": 12.0,
+            "pred_min": 0,
+            "new_in_test": false
+          },
+          {
+            "root": "T24",
+            "name": "Orcapo benchmark work",
+            "instances": [
+              "T24",
+              "T27"
+            ],
+            "test_ids": [
+              "T24",
+              "T27"
+            ],
+            "linked": 2,
+            "found": true,
+            "avg_step_recall": 1.0,
+            "true_min": 55.0,
+            "pred_min": 60.76056666666667,
+            "new_in_test": true
+          }
+        ],
+        "invented_workflows": 2,
+        "invented_workflows_incl_unverifiable": 20
+      },
+      "continuations": [
+        {
+          "pair": [
+            "T15",
+            "T17"
+          ],
+          "parts_found": [
+            true,
+            true
+          ],
+          "break_tasks": [
+            "T16"
+          ],
+          "break_found": [
+            true
+          ]
+        },
+        {
+          "pair": [
+            "T18",
+            "T20"
+          ],
+          "parts_found": [
+            true,
+            true
+          ],
+          "break_tasks": [
+            "T19"
+          ],
+          "break_found": [
+            false
+          ]
+        }
+      ]
+    },
+    "llm+filter": {
+      "display": "LLM + conf. filter",
+      "method": "llm",
+      "filtered": true,
+      "threshold": 0.0,
+      "available": true,
+      "note": "",
+      "has_steps": true,
+      "n_predicted_tasks": 205,
+      "all": {
+        "b1": {
+          "accuracy": 0.9316702819956616,
+          "macro_f1": 0.7504644046555452,
+          "per_label_f1": {
+            "CS 61A Notes/Homework": 1.0,
+            "CS 61B Homework/Projects": 0.9957805907172996,
+            "Dart (Startup) Work": 0.8872180451127819,
+            "Email / Slack / Social Media": 0.0,
+            "Entertainment": 0.9809523809523809,
+            "Internship application": 0.970873786407767,
+            "Orcapo tracking work": 0.9193548387096774,
+            "Other": 0.0,
+            "Quantum Computing @ Berkeley": 1.0
+          },
+          "slots": 922
+        },
+        "b2": {
+          "task_recall": 0.8148148148148148,
+          "matched": 22,
+          "true": 27,
+          "median_abs_start_err_min": 0.953133334716161,
+          "median_abs_end_err_min": 2.9144166668256126
+        },
+        "b3": {
+          "task_precision": 1.0,
+          "invented_per_hr": 0.0,
+          "correct": 8,
+          "invented": 0,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.9412280701754385,
+          "step_precision": 0.8223684210526315,
+          "tasks_scored": 19,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.6666666666666666,
+          "pair_recall": 0.5,
+          "predicted_pairs": 15,
+          "true_pairs": 20,
+          "correct_pairs": 10,
+          "continuation_links_made": [
+            [
+              "T15",
+              "T17"
+            ],
+            [
+              "T18",
+              "T20"
+            ]
+          ]
+        }
+      },
+      "test": {
+        "b1": {
+          "accuracy": 0.9392265193370166,
+          "macro_f1": 0.7838679252768346,
+          "per_label_f1": {
+            "CS 61B Homework/Projects": 0.9957081545064378,
+            "Dart (Startup) Work": 0.9137931034482759,
+            "Email / Slack / Social Media": 0.0,
+            "Entertainment": 0.9846153846153847,
+            "Internship application": 0.9090909090909091,
+            "Orcapo tracking work": 0.9
+          },
+          "slots": 362
+        },
+        "b2": {
+          "task_recall": 0.7,
+          "matched": 7,
+          "true": 10,
+          "median_abs_start_err_min": 1.2992666681607565,
+          "median_abs_end_err_min": 2.2035500009854636
+        },
+        "b3": {
+          "task_precision": 1.0,
+          "invented_per_hr": 0.0,
+          "correct": 8,
+          "invented": 0,
+          "block_hours": 4.833333333333333,
+          "blocks": 2
+        },
+        "b4": {
+          "step_recall": 0.9444444444444445,
+          "step_precision": 0.8680555555555555,
+          "tasks_scored": 6,
+          "judge_errors": 0
+        },
+        "b5": {
+          "pair_precision": 0.6,
+          "pair_recall": 0.25,
+          "predicted_pairs": 5,
+          "true_pairs": 12,
+          "correct_pairs": 3,
+          "continuation_links_made": [
+            [
+              "T15",
+              "T17"
+            ],
+            [
+              "T18",
+              "T20"
+            ]
+          ]
+        }
+      },
+      "inventory": {
+        "rows": [
+          {
+            "root": "T03",
+            "name": "Internship application",
+            "instances": [
+              "T03",
+              "T05",
+              "T08",
+              "T21",
+              "T25"
+            ],
+            "test_ids": [
+              "T21",
+              "T25"
+            ],
+            "linked": 3,
+            "found": true,
+            "avg_step_recall": 1.0,
+            "true_min": 101.0,
+            "pred_min": 117.39916666666667,
+            "new_in_test": false
+          },
+          {
+            "root": "T01",
+            "name": "61A lecture review",
+            "instances": [
+              "T01",
+              "T07",
+              "T14"
+            ],
+            "test_ids": [],
+            "linked": 3,
+            "found": true,
+            "avg_step_recall": 1.0,
+            "true_min": 101.0,
+            "pred_min": 109.0369,
+            "new_in_test": false
+          },
+          {
+            "root": "T09",
+            "name": "61A homework / project",
+            "instances": [
+              "T09",
+              "T15"
+            ],
+            "test_ids": [],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 1.0,
+            "true_min": 96.0,
+            "pred_min": 107.40873333333333,
+            "new_in_test": false
+          },
+          {
+            "root": "T11",
+            "name": "61B Project 5B",
+            "instances": [
+              "T11",
+              "T12",
+              "T18"
+            ],
+            "test_ids": [
+              "T18"
+            ],
+            "linked": 3,
+            "found": true,
+            "avg_step_recall": 0.8222222222222223,
+            "true_min": 158.0,
+            "pred_min": 172.73935,
+            "new_in_test": false
+          },
+          {
+            "root": "T06",
+            "name": "Dart (startup) work",
+            "instances": [
+              "T06",
+              "T23"
+            ],
+            "test_ids": [
+              "T23"
+            ],
+            "linked": 1,
+            "found": false,
+            "avg_step_recall": 0.875,
+            "true_min": 138.0,
+            "pred_min": 120.75415000000001,
+            "new_in_test": false
+          },
+          {
+            "root": "T10",
+            "name": "Email / messages check",
+            "instances": [
+              "T10",
+              "T26"
+            ],
+            "test_ids": [
+              "T26"
+            ],
+            "linked": 0,
+            "found": false,
+            "avg_step_recall": null,
+            "true_min": 12.0,
+            "pred_min": 0,
+            "new_in_test": false
+          },
+          {
+            "root": "T24",
+            "name": "Orcapo benchmark work",
+            "instances": [
+              "T24",
+              "T27"
+            ],
+            "test_ids": [
+              "T24",
+              "T27"
+            ],
+            "linked": 2,
+            "found": true,
+            "avg_step_recall": 1.0,
+            "true_min": 55.0,
+            "pred_min": 60.76056666666667,
+            "new_in_test": true
+          }
+        ],
+        "invented_workflows": 2,
+        "invented_workflows_incl_unverifiable": 20
+      },
+      "continuations": [
+        {
+          "pair": [
+            "T15",
+            "T17"
+          ],
+          "parts_found": [
+            true,
+            true
+          ],
+          "break_tasks": [
+            "T16"
+          ],
+          "break_found": [
+            true
+          ]
+        },
+        {
+          "pair": [
+            "T18",
+            "T20"
+          ],
+          "parts_found": [
+            true,
+            true
+          ],
+          "break_tasks": [
+            "T19"
+          ],
+          "break_found": [
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "sets": {
+    "all": {
+      "tasks": 27,
+      "blocks": 2,
+      "block_hours": 4.833
+    },
+    "test": {
+      "tasks": 10,
+      "blocks": 2,
+      "block_hours": 4.833
+    }
+  },
+  "blocks": [
+    {
+      "start": "2026-11-26T04:27:00+00:00",
+      "end": "2026-11-26T07:27:00+00:00",
+      "first": "T18",
+      "last": "T20"
+    },
+    {
+      "start": "2026-12-02T05:39:00+00:00",
+      "end": "2026-12-02T07:29:00+00:00",
+      "first": "T21",
+      "last": "T23"
+    }
+  ],
+  "workflows": [
+    {
+      "root": "T01",
+      "name": "61A lecture review",
+      "members": [
+        "T01",
+        "T07",
+        "T14"
+      ]
+    },
+    {
+      "root": "T03",
+      "name": "Internship application",
+      "members": [
+        "T03",
+        "T05",
+        "T08",
+        "T21",
+        "T25"
+      ]
+    },
+    {
+      "root": "T06",
+      "name": "Dart (startup) work",
+      "members": [
+        "T06",
+        "T23"
+      ]
+    },
+    {
+      "root": "T09",
+      "name": "61A homework / project",
+      "members": [
+        "T09",
+        "T15"
+      ]
+    },
+    {
+      "root": "T10",
+      "name": "Email / messages check",
+      "members": [
+        "T10",
+        "T26"
+      ]
+    },
+    {
+      "root": "T11",
+      "name": "61B Project 5B",
+      "members": [
+        "T11",
+        "T12",
+        "T18"
+      ]
+    },
+    {
+      "root": "T24",
+      "name": "Orcapo benchmark work",
+      "members": [
+        "T24",
+        "T27"
+      ]
+    }
+  ],
+  "true_pairs": 20,
+  "task_log_notes": [
+    "T22: dropped Repeat of T16 (label 'Entertainment' never forms repeats)"
+  ],
+  "judge": {
+    "errors_unfiltered_variants": 0,
+    "calls": 35,
+    "re_asked": 0,
+    "model": "gemini-3.8-flash",
+    "provider": "gemini",
+    "prompt_version": "v1",
+    "enabled": true,
+    "check": {
+      "prompt_version": "v1",
+      "model": "gemini-3.8-flash",
+      "items": 20,
+      "decisions": 68,
+      "disagreements": 16,
+      "disagreement": 0.23529411764705882,
+      "pass": false,
+      "samples": {
+        "judge_check_sample1": {
+          "items": 10,
+          "decisions": 38,
+          "disagreements": 9
+        },
+        "judge_check_sample2": {
+          "items": 10,
+          "decisions": 30,
+          "disagreements": 7
+        }
+      }
+    }
+  },
+  "guardrails": {
+    "citations": {
+      "baseline": {
+        "steps": 0,
+        "invalid_after_validation": 0,
+        "pass": true
+      },
+      "sequence_mining": {
+        "steps": 1070,
+        "invalid_after_validation": 0,
+        "pass": true
+      },
+      "llm": {
+        "steps": 557,
+        "invalid_after_validation": 0,
+        "pass": true,
+        "dropped_by_validator": {
+          "hallucinated_citations": 1,
+          "out_of_range_citations": 0,
+          "hallucinated_steps": 0,
+          "steps_total": 557,
+          "chunks_failed": 0,
+          "tasks_dropped": 0
+        }
+      }
+    },
+    "leaks": {
+      "per_method": {
+        "baseline": 0,
+        "sequence_mining": 0,
+        "llm": 0
+      },
+      "judge_inputs": 0,
+      "results_files": 0,
+      "total": 0,
+      "files": 176,
+      "summary_and_tables": 0,
+      "local_debug_files": 0
+    }
+  },
+  "cost": {
+    "baseline": {
+      "days": 17,
+      "runtime_s_total": 5.55,
+      "runtime_s_per_day": 0.326,
+      "windows_missing_runtime": 0
+    },
+    "sequence_mining": {
+      "days": 17,
+      "runtime_s_total": 3.849,
+      "runtime_s_per_day": 0.226,
+      "windows_missing_runtime": 0
+    },
+    "llm": {
+      "days": 17,
+      "runtime_s_total": 4466.644,
+      "runtime_s_per_day": 262.744,
+      "windows_missing_runtime": 0,
+      "tokens": {
+        "input_tokens": 926511,
+        "output_tokens": 816297
+      },
+      "usd_total": 3.756,
+      "usd_per_day": 0.2209
+    }
+  },
+  "freeze": {
+    "frozen": true,
+    "tag": "methods-v1",
+    "methods_commit": "8b9a2f01ca59142e15297346b03041af8dce5018",
+    "head_commit": "53b54cc03603c97d8f90d9f4d864ef02b3b2a1a8",
+    "problems": []
+  },
+  "incomplete": {},
+  "scored_utc": "2026-12-05T03:23:56+00:00",
+  "settings": {
+    "confidence_threshold": {
+      "sequence_mining": 0.1,
+      "llm": 0.0
+    },
+    "iou_threshold": 0.5,
+    "slot_seconds": 60,
+    "b3_min_piece_s": 60,
+    "b3_correct_share": 0.5,
+    "exclude_repeat_labels": [
+      "Entertainment",
+      "Private",
+      "Other"
+    ],
+    "continuations": [
+      [
+        "T15",
+        "T17"
+      ],
+      [
+        "T18",
+        "T20"
+      ]
+    ],
+    "dev_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17"
+    ],
+    "test_ids": [
+      "T18",
+      "T19",
+      "T20",
+      "T21",
+      "T22",
+      "T23",
+      "T24",
+      "T25",
+      "T26",
+      "T27"
+    ],
+    "runs_dir": "outputs/benchmark/runs"
+  }
+}

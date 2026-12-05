@@ -1,0 +1,136 @@
+task_id,set,label,variant,matched_pred_id,iou,abs_start_err_min,abs_end_err_min,n_true_steps,step_recall,step_precision,judge_status
+T01,dev,CS 61A Notes/Homework,baseline,,,,,4,,,
+T02,dev,Orcapo tracking work,baseline,,,,,0,,,
+T03,dev,Internship application,baseline,,,,,3,,,
+T04,dev,Quantum Computing @ Berkeley,baseline,,,,,3,,,
+T05,dev,Internship application,baseline,,,,,3,,,
+T06,dev,Dart (Startup) Work,baseline,,,,,4,,,
+T07,dev,CS 61A Notes/Homework,baseline,,,,,2,,,
+T08,dev,Internship application,baseline,,,,,3,,,
+T09,dev,CS 61A Notes/Homework,baseline,,,,,3,,,
+T10,dev,Email / Slack / Social Media,baseline,,,,,4,,,
+T11,dev,CS 61B Homework/Projects,baseline,,,,,5,,,
+T12,dev,CS 61B Homework/Projects,baseline,,,,,2,,,
+T13,dev,Other,baseline,,,,,4,,,
+T14,dev,CS 61A Notes/Homework,baseline,,,,,3,,,
+T15,dev,CS 61A Notes/Homework,baseline,,,,,2,,,
+T16,dev,Entertainment,baseline,,,,,0,,,
+T17,dev,CS 61A Notes/Homework,baseline,,,,,2,,,
+T18,test,CS 61B Homework/Projects,baseline,,,,,3,,,
+T19,test,Entertainment,baseline,,,,,3,,,
+T20,test,CS 61B Homework/Projects,baseline,,,,,3,,,
+T21,test,Internship application,baseline,,,,,3,,,
+T22,test,Entertainment,baseline,,,,,0,,,
+T23,test,Dart (Startup) Work,baseline,,,,,3,,,
+T24,test,Orcapo tracking work,baseline,,,,,2,,,
+T25,test,Internship application,baseline,,,,,3,,,
+T26,test,Email / Slack / Social Media,baseline,,,,,4,,,
+T27,test,Orcapo tracking work,baseline,,,,,1,,,
+T01,dev,CS 61A Notes/Homework,sequence_mining,A-2026-11-18-013,0.7012,3.03,16.4,4,0.75,1.0,ok
+T02,dev,Orcapo tracking work,sequence_mining,,,,,0,,,
+T03,dev,Internship application,sequence_mining,A-2026-11-18-042,0.8416,0.32,6.26,3,1.0,0.6,ok
+T04,dev,Quantum Computing @ Berkeley,sequence_mining,A-2026-11-19-016,0.7817,0.12,7.55,3,1.0,1.0,ok
+T05,dev,Internship application,sequence_mining,A-2026-11-19-022,0.7443,4.85,0.01,3,1.0,1.0,ok
+T06,dev,Dart (Startup) Work,sequence_mining,,,,,4,,,
+T07,dev,CS 61A Notes/Homework,sequence_mining,A-2026-11-20-008,0.8469,0.01,2.7,2,1.0,1.0,ok
+T08,dev,Internship application,sequence_mining,A-2026-11-21-018,0.9873,0.12,0.09,3,1.0,1.0,ok
+T09,dev,CS 61A Notes/Homework,sequence_mining,A-2026-11-21-020,0.5246,3.22,29.69,3,0.3333,0.6667,ok
+T10,dev,Email / Slack / Social Media,sequence_mining,,,,,4,,,
+T11,dev,CS 61B Homework/Projects,sequence_mining,A-2026-11-22-011,0.8524,8.72,1.67,5,1.0,0.4,ok
+T12,dev,CS 61B Homework/Projects,sequence_mining,A-2026-11-22-019,0.9109,1.05,4.81,2,1.0,0.6,ok
+T13,dev,Other,sequence_mining,,,,,4,,,
+T14,dev,CS 61A Notes/Homework,sequence_mining,,,,,3,,,
+T15,dev,CS 61A Notes/Homework,sequence_mining,,,,,2,,,
+T16,dev,Entertainment,sequence_mining,A-2026-11-23-023,0.8732,0.43,0.52,0,,,
+T17,dev,CS 61A Notes/Homework,sequence_mining,A-2026-11-23-024,0.5843,1.48,7.77,2,1.0,0.5,ok
+T18,test,CS 61B Homework/Projects,sequence_mining,A-2026-11-25-013,0.9611,0.87,0.63,3,0.3333,1.0,ok
+T19,test,Entertainment,sequence_mining,A-2026-11-25-014,0.9536,0.37,2.6,3,1.0,0.8,ok
+T20,test,CS 61B Homework/Projects,sequence_mining,A-2026-11-25-015,0.9919,0.6,0.04,3,0.6667,0.8,ok
+T21,test,Internship application,sequence_mining,A-2026-12-01-038,0.9045,0.3,1.57,3,1.0,1.0,ok
+T22,test,Entertainment,sequence_mining,A-2026-12-01-039,0.9342,1.59,0.98,0,,,
+T23,test,Dart (Startup) Work,sequence_mining,,,,,3,,,
+T24,test,Orcapo tracking work,sequence_mining,,,,,2,,,
+T25,test,Internship application,sequence_mining,A-2026-12-03-003,0.9146,0.28,0.91,3,1.0,1.0,ok
+T26,test,Email / Slack / Social Media,sequence_mining,,,,,4,,,
+T27,test,Orcapo tracking work,sequence_mining,A-2026-12-03-018,0.9088,0.98,0.52,1,1.0,1.0,ok
+T01,dev,CS 61A Notes/Homework,sequence_mining+filter,A-2026-11-18-013,0.7012,3.03,16.4,4,0.75,1.0,ok
+T02,dev,Orcapo tracking work,sequence_mining+filter,,,,,0,,,
+T03,dev,Internship application,sequence_mining+filter,A-2026-11-18-042,0.8416,0.32,6.26,3,1.0,0.6,ok
+T04,dev,Quantum Computing @ Berkeley,sequence_mining+filter,A-2026-11-19-016,0.7817,0.12,7.55,3,1.0,1.0,ok
+T05,dev,Internship application,sequence_mining+filter,A-2026-11-19-022,0.7443,4.85,0.01,3,1.0,1.0,ok
+T06,dev,Dart (Startup) Work,sequence_mining+filter,,,,,4,,,
+T07,dev,CS 61A Notes/Homework,sequence_mining+filter,A-2026-11-20-008,0.8469,0.01,2.7,2,1.0,1.0,ok
+T08,dev,Internship application,sequence_mining+filter,A-2026-11-21-018,0.9873,0.12,0.09,3,1.0,1.0,ok
+T09,dev,CS 61A Notes/Homework,sequence_mining+filter,A-2026-11-21-020,0.5246,3.22,29.69,3,0.3333,0.6667,ok
+T10,dev,Email / Slack / Social Media,sequence_mining+filter,,,,,4,,,
+T11,dev,CS 61B Homework/Projects,sequence_mining+filter,A-2026-11-22-011,0.8524,8.72,1.67,5,1.0,0.4,ok
+T12,dev,CS 61B Homework/Projects,sequence_mining+filter,A-2026-11-22-019,0.9109,1.05,4.81,2,1.0,0.6,ok
+T13,dev,Other,sequence_mining+filter,,,,,4,,,
+T14,dev,CS 61A Notes/Homework,sequence_mining+filter,,,,,3,,,
+T15,dev,CS 61A Notes/Homework,sequence_mining+filter,,,,,2,,,
+T16,dev,Entertainment,sequence_mining+filter,A-2026-11-23-023,0.8732,0.43,0.52,0,,,
+T17,dev,CS 61A Notes/Homework,sequence_mining+filter,A-2026-11-23-024,0.5843,1.48,7.77,2,1.0,0.5,ok
+T18,test,CS 61B Homework/Projects,sequence_mining+filter,A-2026-11-25-013,0.9611,0.87,0.63,3,0.3333,1.0,ok
+T19,test,Entertainment,sequence_mining+filter,A-2026-11-25-014,0.9536,0.37,2.6,3,1.0,0.8,ok
+T20,test,CS 61B Homework/Projects,sequence_mining+filter,A-2026-11-25-015,0.9919,0.6,0.04,3,0.6667,0.8,ok
+T21,test,Internship application,sequence_mining+filter,A-2026-12-01-038,0.9045,0.3,1.57,3,1.0,1.0,ok
+T22,test,Entertainment,sequence_mining+filter,A-2026-12-01-039,0.9342,1.59,0.98,0,,,
+T23,test,Dart (Startup) Work,sequence_mining+filter,,,,,3,,,
+T24,test,Orcapo tracking work,sequence_mining+filter,,,,,2,,,
+T25,test,Internship application,sequence_mining+filter,A-2026-12-03-003,0.9146,0.28,0.91,3,1.0,1.0,ok
+T26,test,Email / Slack / Social Media,sequence_mining+filter,,,,,4,,,
+T27,test,Orcapo tracking work,sequence_mining+filter,A-2026-12-03-018,0.9088,0.98,0.52,1,1.0,1.0,ok
+T01,dev,CS 61A Notes/Homework,llm,B-2026-11-18-004,0.9601,2.3,0.28,4,1.0,1.0,ok
+T02,dev,Orcapo tracking work,llm,B-2026-11-18-005,0.7717,0.69,2.86,0,,,
+T03,dev,Internship application,llm,B-2026-11-18-016,0.7689,0.02,10.5,3,1.0,0.6667,ok
+T04,dev,Quantum Computing @ Berkeley,llm,B-2026-11-19-010,0.919,0.12,2.97,3,0.6667,0.6667,ok
+T05,dev,Internship application,llm,B-2026-11-19-013,0.6468,0.29,9.93,3,1.0,0.6667,ok
+T06,dev,Dart (Startup) Work,llm,B-2026-11-19-014,0.7305,1.99,21.46,4,0.75,1.0,ok
+T07,dev,CS 61A Notes/Homework,llm,B-2026-11-20-008,0.7641,1.59,3.04,2,1.0,0.3333,ok
+T08,dev,Internship application,llm,B-2026-11-21-007,0.7649,0.8,3.88,3,1.0,1.0,ok
+T09,dev,CS 61A Notes/Homework,llm,B-2026-11-21-008,0.982,0.31,0.9,3,1.0,1.0,ok
+T10,dev,Email / Slack / Social Media,llm,,,,,4,,,
+T11,dev,CS 61B Homework/Projects,llm,B-2026-11-22-004,0.814,2.66,11.05,5,0.8,0.6667,ok
+T12,dev,CS 61B Homework/Projects,llm,B-2026-11-22-008,0.9744,0.79,0.79,2,1.0,1.0,ok
+T13,dev,Other,llm,,,,,4,,,
+T14,dev,CS 61A Notes/Homework,llm,B-2026-11-23-011,0.9374,0.38,1.2,3,1.0,1.0,ok
+T15,dev,CS 61A Notes/Homework,llm,B-2026-11-23-012,0.7463,9.79,0.41,2,1.0,0.75,ok
+T16,dev,Entertainment,llm,B-2026-11-23-013,0.8834,0.35,0.52,0,,,
+T17,dev,CS 61A Notes/Homework,llm,B-2026-11-23-014,0.7182,1.48,3.62,2,1.0,0.6667,ok
+T18,test,CS 61B Homework/Projects,llm,B-2026-11-25-005,0.9415,0.62,1.64,3,0.6667,1.0,ok
+T19,test,Entertainment,llm,,,,,3,,,
+T20,test,CS 61B Homework/Projects,llm,B-2026-11-25-009,0.6973,1.3,33.0,3,1.0,0.875,ok
+T21,test,Internship application,llm,B-2026-12-01-016,0.7439,4.63,1.57,3,1.0,0.6667,ok
+T22,test,Entertainment,llm,B-2026-12-01-017,0.9342,1.59,0.98,0,,,
+T23,test,Dart (Startup) Work,llm,B-2026-12-01-018,0.9597,0.02,2.2,3,1.0,1.0,ok
+T24,test,Orcapo tracking work,llm,B-2026-12-02-003,0.7187,8.78,3.04,2,1.0,0.6667,ok
+T25,test,Internship application,llm,,,,,3,,,
+T26,test,Email / Slack / Social Media,llm,,,,,4,,,
+T27,test,Orcapo tracking work,llm,B-2026-12-03-008,0.5204,1.11,12.61,1,1.0,1.0,ok
+T01,dev,CS 61A Notes/Homework,llm+filter,B-2026-11-18-004,0.9601,2.3,0.28,4,1.0,1.0,ok
+T02,dev,Orcapo tracking work,llm+filter,B-2026-11-18-005,0.7717,0.69,2.86,0,,,
+T03,dev,Internship application,llm+filter,B-2026-11-18-016,0.7689,0.02,10.5,3,1.0,0.6667,ok
+T04,dev,Quantum Computing @ Berkeley,llm+filter,B-2026-11-19-010,0.919,0.12,2.97,3,0.6667,0.6667,ok
+T05,dev,Internship application,llm+filter,B-2026-11-19-013,0.6468,0.29,9.93,3,1.0,0.6667,ok
+T06,dev,Dart (Startup) Work,llm+filter,B-2026-11-19-014,0.7305,1.99,21.46,4,0.75,1.0,ok
+T07,dev,CS 61A Notes/Homework,llm+filter,B-2026-11-20-008,0.7641,1.59,3.04,2,1.0,0.3333,ok
+T08,dev,Internship application,llm+filter,B-2026-11-21-007,0.7649,0.8,3.88,3,1.0,1.0,ok
+T09,dev,CS 61A Notes/Homework,llm+filter,B-2026-11-21-008,0.982,0.31,0.9,3,1.0,1.0,ok
+T10,dev,Email / Slack / Social Media,llm+filter,,,,,4,,,
+T11,dev,CS 61B Homework/Projects,llm+filter,B-2026-11-22-004,0.814,2.66,11.05,5,0.8,0.6667,ok
+T12,dev,CS 61B Homework/Projects,llm+filter,B-2026-11-22-008,0.9744,0.79,0.79,2,1.0,1.0,ok
+T13,dev,Other,llm+filter,,,,,4,,,
+T14,dev,CS 61A Notes/Homework,llm+filter,B-2026-11-23-011,0.9374,0.38,1.2,3,1.0,1.0,ok
+T15,dev,CS 61A Notes/Homework,llm+filter,B-2026-11-23-012,0.7463,9.79,0.41,2,1.0,0.75,ok
+T16,dev,Entertainment,llm+filter,B-2026-11-23-013,0.8834,0.35,0.52,0,,,
+T17,dev,CS 61A Notes/Homework,llm+filter,B-2026-11-23-014,0.7182,1.48,3.62,2,1.0,0.6667,ok
+T18,test,CS 61B Homework/Projects,llm+filter,B-2026-11-25-005,0.9415,0.62,1.64,3,0.6667,1.0,ok
+T19,test,Entertainment,llm+filter,,,,,3,,,
+T20,test,CS 61B Homework/Projects,llm+filter,B-2026-11-25-009,0.6973,1.3,33.0,3,1.0,0.875,ok
+T21,test,Internship application,llm+filter,B-2026-12-01-016,0.7439,4.63,1.57,3,1.0,0.6667,ok
+T22,test,Entertainment,llm+filter,B-2026-12-01-017,0.9342,1.59,0.98,0,,,
+T23,test,Dart (Startup) Work,llm+filter,B-2026-12-01-018,0.9597,0.02,2.2,3,1.0,1.0,ok
+T24,test,Orcapo tracking work,llm+filter,B-2026-12-02-003,0.7187,8.78,3.04,2,1.0,0.6667,ok
+T25,test,Internship application,llm+filter,,,,,3,,,
+T26,test,Email / Slack / Social Media,llm+filter,,,,,4,,,
+T27,test,Orcapo tracking work,llm+filter,B-2026-12-03-008,0.5204,1.11,12.61,1,1.0,1.0,ok

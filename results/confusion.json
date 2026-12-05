@@ -1,0 +1,219 @@
+{
+  "baseline": {
+    "CS 61A Notes/Homework": {
+      "Other": 84,
+      "CS 61A Notes/Homework": 89,
+      "Entertainment": 30,
+      "Email / Slack / Social Media": 1,
+      "none": 6
+    },
+    "Orcapo tracking work": {
+      "Other": 30,
+      "Orcapo tracking work": 30,
+      "Email / Slack / Social Media": 2,
+      "none": 5
+    },
+    "Internship application": {
+      "Other": 10,
+      "Internship application": 88,
+      "Orcapo tracking work": 1,
+      "Entertainment": 1,
+      "Email / Slack / Social Media": 1
+    },
+    "Quantum Computing @ Berkeley": {
+      "Other": 8,
+      "Quantum Computing @ Berkeley": 27
+    },
+    "Dart (Startup) Work": {
+      "Other": 74,
+      "Entertainment": 2,
+      "Email / Slack / Social Media": 12,
+      "Dart (Startup) Work": 23,
+      "none": 27
+    },
+    "Email / Slack / Social Media": {
+      "Other": 3,
+      "Internship application": 1,
+      "Email / Slack / Social Media": 3,
+      "Quantum Computing @ Berkeley": 3,
+      "Dart (Startup) Work": 2
+    },
+    "CS 61B Homework/Projects": {
+      "CS 61B Homework/Projects": 203,
+      "Email / Slack / Social Media": 4,
+      "Other": 29,
+      "Entertainment": 1
+    },
+    "Other": {
+      "Other": 12,
+      "Entertainment": 2,
+      "Admin / planning": 1,
+      "Email / Slack / Social Media": 1
+    },
+    "Entertainment": {
+      "Entertainment": 95,
+      "Other": 9,
+      "CS 61B Homework/Projects": 1,
+      "Internship application": 1
+    }
+  },
+  "sequence_mining": {
+    "CS 61A Notes/Homework": {
+      "CS 61A Notes/Homework": 201,
+      "Email / Slack / Social Media": 3,
+      "none": 6
+    },
+    "Orcapo tracking work": {
+      "CS 61A Notes/Homework": 11,
+      "none": 6,
+      "Email / Slack / Social Media": 10,
+      "Orcapo tracking work": 40
+    },
+    "Internship application": {
+      "Internship application": 96,
+      "Email / Slack / Social Media": 5
+    },
+    "Quantum Computing @ Berkeley": {
+      "Quantum Computing @ Berkeley": 28,
+      "Email / Slack / Social Media": 7
+    },
+    "Dart (Startup) Work": {
+      "Email / Slack / Social Media": 44,
+      "Dart (Startup) Work": 49,
+      "Orcapo tracking work": 14,
+      "none": 30,
+      "Entertainment": 1
+    },
+    "Email / Slack / Social Media": {
+      "Email / Slack / Social Media": 7,
+      "Dart (Startup) Work": 5
+    },
+    "CS 61B Homework/Projects": {
+      "CS 61B Homework/Projects": 235,
+      "Entertainment": 2
+    },
+    "Other": {
+      "Entertainment": 15,
+      "Email / Slack / Social Media": 1
+    },
+    "Entertainment": {
+      "Entertainment": 104,
+      "Internship application": 2
+    }
+  },
+  "sequence_mining+filter": {
+    "CS 61A Notes/Homework": {
+      "CS 61A Notes/Homework": 188,
+      "none": 22
+    },
+    "Orcapo tracking work": {
+      "none": 26,
+      "Email / Slack / Social Media": 10,
+      "Orcapo tracking work": 31
+    },
+    "Internship application": {
+      "Internship application": 96,
+      "Email / Slack / Social Media": 5
+    },
+    "Quantum Computing @ Berkeley": {
+      "Quantum Computing @ Berkeley": 30,
+      "none": 5
+    },
+    "Dart (Startup) Work": {
+      "none": 75,
+      "Dart (Startup) Work": 42,
+      "Email / Slack / Social Media": 20,
+      "Entertainment": 1
+    },
+    "Email / Slack / Social Media": {
+      "Email / Slack / Social Media": 7,
+      "Dart (Startup) Work": 5
+    },
+    "CS 61B Homework/Projects": {
+      "CS 61B Homework/Projects": 235,
+      "Entertainment": 2
+    },
+    "Other": {
+      "none": 14,
+      "Email / Slack / Social Media": 2
+    },
+    "Entertainment": {
+      "Entertainment": 104,
+      "Internship application": 2
+    }
+  },
+  "llm": {
+    "CS 61A Notes/Homework": {
+      "CS 61A Notes/Homework": 210
+    },
+    "Orcapo tracking work": {
+      "Orcapo tracking work": 57,
+      "Dart (Startup) Work": 9,
+      "none": 1
+    },
+    "Internship application": {
+      "Internship application": 100,
+      "Dart (Startup) Work": 1
+    },
+    "Quantum Computing @ Berkeley": {
+      "Quantum Computing @ Berkeley": 35
+    },
+    "Dart (Startup) Work": {
+      "Dart (Startup) Work": 118,
+      "none": 20
+    },
+    "Email / Slack / Social Media": {
+      "none": 9,
+      "Internship application": 3
+    },
+    "CS 61B Homework/Projects": {
+      "CS 61B Homework/Projects": 236,
+      "Entertainment": 1
+    },
+    "Other": {
+      "Admin / planning": 16
+    },
+    "Entertainment": {
+      "Entertainment": 103,
+      "CS 61B Homework/Projects": 1,
+      "Internship application": 2
+    }
+  },
+  "llm+filter": {
+    "CS 61A Notes/Homework": {
+      "CS 61A Notes/Homework": 210
+    },
+    "Orcapo tracking work": {
+      "Orcapo tracking work": 57,
+      "Dart (Startup) Work": 9,
+      "none": 1
+    },
+    "Internship application": {
+      "Internship application": 100,
+      "Dart (Startup) Work": 1
+    },
+    "Quantum Computing @ Berkeley": {
+      "Quantum Computing @ Berkeley": 35
+    },
+    "Dart (Startup) Work": {
+      "Dart (Startup) Work": 118,
+      "none": 20
+    },
+    "Email / Slack / Social Media": {
+      "none": 9,
+      "Internship application": 3
+    },
+    "CS 61B Homework/Projects": {
+      "CS 61B Homework/Projects": 236,
+      "Entertainment": 1
+    },
+    "Other": {
+      "Admin / planning": 16
+    },
+    "Entertainment": {
+      "Entertainment": 103,
+      "CS 61B Homework/Projects": 1,
+      "Internship application": 2
+    }
+  }
+}
