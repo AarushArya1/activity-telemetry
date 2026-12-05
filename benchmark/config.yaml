@@ -44,8 +44,13 @@ workflow_names:
 new_in_test_suffix: " *(new in test)*"   # appended when every instance is a test task
 
 # One plain-English line per method describing up to 2 invented workflows, written BY HAND
-# from results/debug/invented_workflows_<method>.json and checked for personal info.
-invented_workflow_notes: {}
+# from results/debug/score_debug.json ("invented_workflows") and checked for personal info.
+invented_workflow_notes: {
+  sequence_mining: "Entertainment sessions grouped as one recurring workflow, starting with krillion.io and then using social media. 61A sessions also grouped as one recurring workflow consisting predominantly of VS Code, cs61.org",
+  llm: "Entertainment sessions are split into three groups: consisting mainly of playing krillion.io, consisting mainly of watching youtube/netflix, consisting mainly of browsing social media (reddit/instagram)."
+}
+
+
 #  sequence_mining: "Minecraft sessions → recurring CS 61B work"
 
 # --- Methods (§4) -------------------------------------------------------------
